@@ -1,0 +1,47 @@
+name: Publish Samsung HF12 HF5 validated hotfix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-samsung-hf5.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish-hf5:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout patch
+        uses: actions/checkout@v4
+
+      - name: Download pinned HF12-HF2 original
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 --max-time 90 --silent --show-error \
+            --output base-hf12-hf2.py \
+            "https://github.com/gedielsonsaramento/stage-companion/releases/download/hf12-rc1-play-pwa-actions-hf2-test/STAGE-SAMSUNG-HF12-RC1-PLAY-PWA-ACTIONS-HF2.py"
+
+      - name: Rebuild and verify byte-identical HF5
+        shell: bash
+        run: |
+          python3 updates/samsung-hf5/rebuild_hf5.py base-hf12-hf2.py STAGE-SAMSUNG-HF12-HF5-NOW.py
+          echo "897e30287860fbdff1d3691e2d435bfcb53ca106f2fdc29f50ee449dc9f58307  STAGE-SAMSUNG-HF12-HF5-NOW.py" | sha256sum --check
+
+      - name: Publish candidate release (does NOT update devices)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="hf12-hf5-now-test"
+          file="STAGE-SAMSUNG-HF12-HF5-NOW.py"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file" --clobber
+          else
+            gh release create "$tag" "$file" \
+              --title "Stage Companion Samsung HF12 HF5 - heartbeat 502 hotfix (teste)" \
+              --notes "HF5 corrige UnboundLocalError em H.do_POST e heartbeat remoto HTTP 502. Build mobile-r8-r18-6-rp1-hf12-rc1-play-pwa-actions-hf2-hf5-now. SHA256: 897e30287860fbdff1d3691e2d435bfcb53ca106f2fdc29f50ee449dc9f58307. Nao e instalacao automatica." \
+              --prerelease
+          fi
