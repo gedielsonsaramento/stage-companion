@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "product": "stage-companion",
+  "state": "draft_not_installed",
+  "channel": "test",
+  "base_plugin": {
+    "version": "0.4.48",
+    "build": "HF12-RC1-UPDATER-HF4"
+  },
+  "plugin": {
+    "version": "0.4.49",
+    "build": "HF12-RC1-CHAT-PLAY-HF7",
+    "filename": "StageCompanion-Plugin-0.4.49-HF12-CHAT-PLAY-HF7-TESTE.zip",
+    "sha256": "dff8644341c043e7772bb5ea48141fcf2f3fea9370b699a2ef70ece150ebd777"
+  },
+  "samsung": {
+    "base_build": "mobile-r8-r18-6-rp1-hf12-rc1-play-pwa-actions-hf2-hf5-now",
+    "build": "mobile-r8-r18-6-rp1-hf12-rc1-play-pwa-actions-hf2-hf5-hf7-chat-layout-playback",
+    "source_sha256": "2196e5082f3cf2572b7ac5cd613105f71e9048f374eb5d3934d5d66c2b14b552",
+    "filename": "StageCompanion-SAMSUNG-HF12-HF7-CHAT-PLAY-TESTE.zip",
+    "zip_sha256": "6df763d6071a627b7d972aa3153f73fb951596e5b21be60adf4a4b69951e5191"
+  },
+  "notes": "Arquivos candidatos gerados no ambiente ChatGPT; AINDA NAO publicados como asset da release. Nao reativar canais ate publicar assets e homologar no PC1/Samsung. Preserva hotfix HF5 do 502; codigo do EXE nao alterado; busca letras pendente."
+}
