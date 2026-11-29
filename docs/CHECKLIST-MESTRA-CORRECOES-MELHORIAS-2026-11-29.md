@@ -46,6 +46,17 @@
 - [ ] Não confirmar Play/Pause apenas pelo clique; receber ACK e estado do player, expor offline/falha; deduplicar comandos, descartar comandos antigos.
 - [ ] Manter biblioteca de playback independente do histórico; **Limpar conversa não apaga playbacks**; excluir card não apaga música nem grupo da Setlist.
 
+## P1 — Integração obrigatória: vínculo PWA Playback + comandos + novo layout
+- [ ] **Vincular PWA Playback ao PC de reprodução correto:** cadastro/identificação do dispositivo, confirmação visual no plugin e EXE, persistência após reinício e reconexão, atualização de estado online/offline. Não confundir PC Playback com servidor principal ou computador controlador.
+- [ ] **Selecionar/destinar PC Playback autorizado:** plugin PC Vídeo e EXE PC Áudio enviam comando ao mesmo dispositivo vinculado; PWA Portaria/Recepção não reproduz nem controla remotamente.
+- [ ] **Play/Pause/Retomar/Parar de ponta a ponta:** interface → API autorizada → cliente Playback → player real → ACK/estado → sincronização de volta nos controladores. Não considerar botão local alterando badge como reprodução bem-sucedida.
+- [ ] **Player persistente e único no PC Playback:** evitar áudio duplicado e início automático ao receber um link, trocar de aba ou reconectar; verificar restrições do navegador e necessidade do EXE.
+- [ ] **Novo layout de card em PWA/plugin:** capa do álbum mantida, sem vídeo embutido; música, intérprete, Pessoa/Oportunidade associada, progresso/duração real quando disponíveis; status e comandos compactos. Abrir, editar, copiar link, excluir e baixar mídia se aplicável.
+- [ ] **Associação persistente:** a pessoa/oportunidade selecionada continua correta nos dois PCs após atualizar/reiniciar; múltiplos hinos por pessoa preservados, sem apagar Setlist ao excluir card.
+- [ ] **Sincronismo de comandos/estado:** último comando e estado compartilhados entre plugin, EXE e PWA Playback; conexão perdida deve mostrar falha/offline sem confirmação falsa, sem repetir comandos antigos após reconexão.
+- [ ] **Teste cruzado de aceite:** PC Playback vinculado → tocar pelo plugin PC1 → áudio somente no PC Playback → pausar pelo EXE PC Áudio → status atualizar no plugin e PWA → parar → reiniciar/reconectar e confirmar mesmo vínculo e sem autoplay.
+- [ ] **Publicação coordenada:** não lançar layout que apresenta controles operacionais sem backend/playback real e permissões habilitadas; disponibilizar versão candidata com rollback e documentação por componente.
+
 ## P2 — Chat/Links / UX da PWA e plugin
 - [ ] Composer compacto com clipe (imagem, vídeo, áudio, documento), campo mensagem e enviar, sem formulário de tipo grande.
 - [ ] Detectar links YouTube e permitir associá-los a participante/hino; manter botões abrir/editar/copiar com confirmação.
