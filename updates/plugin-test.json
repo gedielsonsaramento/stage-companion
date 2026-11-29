@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "product": "stage-companion",
+  "channel": "plugin-test",
+  "state": "paused",
+  "message": "Canal de testes do plugin preparado. Nenhum ZIP do plugin liberado para download ate homologacao no PC1 e PC2."
+}
