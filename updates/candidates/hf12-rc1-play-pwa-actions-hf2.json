@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "product": "stage-companion",
+  "channel": "test",
+  "state": "available",
+  "version": "HF12-RC1-PLAY-PWA-ACTIONS-HF2",
+  "samsung": {
+    "asset_url": "https://github.com/gedielsonsaramento/stage-companion/releases/download/hf12-rc1-play-pwa-actions-hf2-test/STAGE-SAMSUNG-HF12-RC1-PLAY-PWA-ACTIONS-HF2.py",
+    "bytes": 455024,
+    "sha256": "49bd5a9f061a99a929e866a7586bacbcaed6cadfa80781afef40a2ca5bfb2b42",
+    "from_sha256": [
+      "826536eedc0cc7b9764b7df325105ef070caf98092201e69ec7df81c68f5ccd8",
+      "bd71eca628d0584397ec09a1ad94bacf864aabfbc9126c92dcc9563921ae3c27",
+      "7f2a4d88d568e8cd428c5675c6cdcc4df2ca8cda2c5ae576f74ee1048b69192a"
+    ],
+    "health_build": "mobile-r8-r18-6-rp1-hf12-rc1-play-pwa-actions-hf2"
+  }
+}
