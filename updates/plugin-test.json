@@ -2,6 +2,13 @@
   "schema": 1,
   "product": "stage-companion",
   "channel": "plugin-test",
-  "state": "paused",
-  "message": "Canal de testes do plugin preparado. Nenhum ZIP do plugin liberado para download ate homologacao no PC1 e PC2."
+  "state": "available",
+  "message": "Canal experimental: plugin 0.4.50 HF8 Compacto. Download verificado por SHA-256; importacao manual no Spresenter. Nao homologado para producao.",
+  "plugin": {
+    "id": "com.stagecompanion.dev",
+    "version": "0.4.50",
+    "asset_url": "https://github.com/gedielsonsaramento/stage-companion/releases/download/plugin-0.4.50-hf8-compacto-test/StageCompanion-Plugin-0.4.50-HF8-COMPACTO-TESTE.zip",
+    "sha256": "99496d3076737f01dd7a754937f143383d7c7c75a36c6c476e4c18d755c33bb5",
+    "bytes": 159761
+  }
 }
