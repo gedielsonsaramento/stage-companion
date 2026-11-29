@@ -1,0 +1,90 @@
+# Stage Companion — Checklist mestra de correções e melhorias
+**Atualização:** 29/11/2026  
+**Objetivo:** lista única de trabalho para plugin Spresenter, PWA pública/local, EXE Windows, servidores Android, Chat/Links, Setlist e retornos.  
+**Legenda:** `[ ]` pendente/não homologado; `[x]` validado em campo no escopo indicado; `[~]` parcialmente implementado/precisa confirmar.  
+**Regra:** checklist aprovada não é implementação. Nunca marcar corrigido apenas porque existe uma candidata ou documentação. Registrar versão/build, evidência, hash e dois-PCs em cada aceite.
+
+## P0 — Segurança da instalação, sincronização e distribuição
+- [ ] Inventariar versões **reais** em cada PC, EXE, PWA local, Samsung e Asus via /health/diagnósticos; distinguir versão instalada de canal publicado.
+- [ ] Recuperar a **base-fonte HF8 Playback do Samsung**, confirmar hashes e comparar com HF7/HF5; não reconstruir sobre 08G-C3 histórico.
+- [ ] Corrigir/testar `UnboundLocalError: now` de `do_POST` (HTTP 502, heartbeat interrompido) antes de reativar `updates/test.json`; verificar se HF5 permanece aplicado.
+- [ ] Criar backup integral e rollback testável do servidor, dados, anexos, PWA e configurações antes de qualquer atualização.
+- [ ] Publicar uma **release candidata** com artefatos reais, SHA-256, instruções, changelog e rollback; só depois alterar manifesto de atualização.
+- [ ] Atualizar **PWA pública e PWA local/EXE** separadamente; validar que ambas têm build correta (cache/service worker e feedback de atualização).
+- [ ] Não atualizar Samsung e Asus simultaneamente; confirmar qual é principal/reserva. Migração Asus Android 9 como principal e Samsung Android 5.1.1 contingência **não presumida concluída**.
+- [ ] Garantir autoridade única de escrita entre servidores; evitar snapshots antigos, concorrência, split-brain e comandos duplicados ao reconectar.
+
+## P1 — Bugs confirmados em campo / prioridade imediata
+- [ ] **Download de imagem no plugin:** foto capturada no PC Playback, enviada pela PWA, baixável pela PWA do PC1 mas **não** pelo plugin. Corrigir rota, bytes, nome, permissão, interface de salvar e mensagem de sucesso/erro.
+- [ ] **Exclusão individual de foto/mensagem/card** em PWA/plugin: excluir de verdade, propagar aos dois PCs e servidor; registros não devem reaparecer após polling/snapshot/reinício; IDs estáveis + revisão/tombstone + confirmação no backend.
+- [ ] **Hinos removidos pelo X reaparecem** em Oportunidade/Harpa quando há PCs/servidores conectados; corrigir conflito de versões sem excluir grupos/músicas errados.
+- [ ] **Imagem da identidade da igreja oscila/some** na aba Personalização dos dois PCs; verificar persistência, replicação, URL/arquivo, cache e concorrência.
+- [ ] **Cards playback sem Play/Pause/Parar** ou sem feedback real; implementar autorização, transmissão, ACK/timeout e estado sincronizado com o PC Playback.
+- [ ] **Layout de Chat/Links e cards** ainda inadequado: compactar conforme protótipo aprovado e conferir desktop/celular.
+- [ ] Corrigir visualização/download de anexos de vídeo, documentos e áudios; sem players involuntários ou arquivos inacessíveis.
+- [ ] Corrigir PWA local desatualizada e botões de atualizar sem feedback; indicar versão, status, erro e rollback.
+- [ ] Validar animação do clipe de anexar também no plugin (referência visual já discutida), sem atrapalhar uso rápido.
+- [ ] Testar editar mensagem/link e reassociar pessoa/hino sem perder links ou criar duplicações.
+
+## P1 — Contrato final dos cards de playback e permissões
+- [ ] Card mantém **capa/arte do álbum** para identificação visual; **não embute reprodução visual do vídeo**.
+- [ ] Mostrar título, intérprete, origem/link, status, progresso/duração (quando disponíveis), erro e último controlador discreto.
+- [ ] Preservar **Pessoa / Oportunidade associada** editável; vários hinos/links por pessoa e links sem associação.
+- [ ] Comandos no card: Play, Pausar/Retomar, Parar/voltar ao início; abrir, editar, copiar link, excluir; baixar quando houver arquivo.
+- [ ] Só **PC Playback** reproduz áudio/vídeo; plugin do PC Vídeo e EXE do PC Áudio podem **controlar** conforme permissão; PWA recepção/portaria **não pode comandar playback**, inclusive bloqueio server-side.
+- [ ] Cadastro de link nunca inicia reprodução automática; trocar de aba não encerra player; nunca tocar em PCs não autorizados.
+- [ ] Um único player persistente; esclarecer implementação PWA Playback versus EXE nativo (limitações de browser, YouTube e autoplay).
+- [ ] Não confirmar Play/Pause apenas pelo clique; receber ACK e estado do player, expor offline/falha; deduplicar comandos, descartar comandos antigos.
+- [ ] Manter biblioteca de playback independente do histórico; **Limpar conversa não apaga playbacks**; excluir card não apaga música nem grupo da Setlist.
+
+## P2 — Chat/Links / UX da PWA e plugin
+- [ ] Composer compacto com clipe (imagem, vídeo, áudio, documento), campo mensagem e enviar, sem formulário de tipo grande.
+- [ ] Detectar links YouTube e permitir associá-los a participante/hino; manter botões abrir/editar/copiar com confirmação.
+- [ ] Exclusão individual com X e confirmação apropriada; limpeza geral manual com confirmação, sincronizada; sem expiração automática; preservar links cadastrados.
+- [ ] Miniaturas de imagens, downloads e botões acessíveis mesmo em celular; histórico ocupa área útil, sem cabeçalhos excessivos.
+- [ ] Separar mídia da biblioteca em Imagens/Vídeos/Trilhas onde aplicável no plugin, com origem e identificação.
+- [ ] Mostrar envio, recebimento, sincronização, conexão, download, erro/retry e atualização por feedback discreto.
+- [ ] Manter opção de enviar sem associação; edição posterior e reatribuição sem perda de vínculo.
+
+## P2 — Oportunidade, Harpa, Setlist e retornos
+- [x] **Referência funcional de campo 0.4.37 HF5-RC4-UI4-HF3:** múltiplos hinos da mesma pessoa em **uma pasta** e ordem física da Setlist seguindo reordenação; **preservar com regressão**.
+- [x] Reordenação da Harpa e pisca vermelho configurável foram aprovados nos cenários documentados; não reescrever sem motivo.
+- [ ] Após mudanças de sincronização, testar em **dois PCs**: 2+ hinos mesma pessoa, 1 grupo, ordem física, nome único no retorno, exclusão/edição, sem duplicados.
+- [ ] Melhorar limpeza independente por área: retorno do pastor (avisos/veículos, visitantes, louvor, Harpa, banner) e RT Músicos (avisos/mensagens, estrobo); distinguir **retirar da tela** de **apagar lista/histórico**.
+- [ ] Limpeza de retorno não deve excluir conteúdo da Setlist; ações destrutivas requerem confirmação.
+- [ ] Conferir 'Retirar Harpa' em ambos retornos sem apagar fila/Setlist; reexibir corretamente.
+- [ ] Validar tema RT Músicos: mais de uma estrofe/antecipação, Harpa compacta, mensagens independentes, timer e estrobo sem sobreposição.
+- [ ] Melhorar UI do painel (cabeçalho compacto, posição dos avisos, centralizações e densidade), mantendo funcionamento de pastor/músicos.
+- [ ] Revisar banner Seja Bem-Vindo sem regressão de propagação/apresentar/retirar/voltar.
+
+## P2 — EXE, instalação em outro PC, descoberta e atualização
+- [ ] Montar **pacote completo para PC limpo**: plugin, temas, EXE, PWA local, documentação, requisitos, configuração e rollback.
+- [ ] EXE com aparência profissional, iniciar sem PowerShell, autostart, status de rede, logs úteis, botão sincronizar/reiniciar com feedback.
+- [ ] EXE Biblioteca de Playbacks com pesquisa, origem, pessoa/hino; controle remoto e menu de bandeja; exibir dispositivos/papel/último contato.
+- [ ] Descoberta de clientes e servidor local, conexão local sem internet, sem expor tokens na PWA; separar produção/teste.
+- [ ] Atualizador pelo GitHub: release, SHA, progresso, notas, falha, rollback, sem interromper culto; PWA local sincronizada com versão EXE.
+- [ ] Redundância entre EXEs como funcionalidade futura: eleição segura/quórum, failover, reconciliação, impedir dois líderes e duplo play.
+
+## P3 — Compatibilidade e testes de reprodução
+- [ ] Testar MP3, WAV PCM 16/24 bits, AAC/M4A, MP4 H.264/AAC; taxas 44.1/48/96 kHz onde relevante.
+- [ ] Testar link YouTube (restrições da plataforma), mídia local e URL direta com mensagens de incompatibilidade.
+- [ ] Testar avanço/retrocesso/posição/duração quando player permitir, parada/reinício e saída física de áudio no PC Playback.
+- [ ] Testar quedas: internet, LAN, servidor principal, PC Playback offline, reconexão, navegador em segundo plano; sem autoplay acidental.
+
+## Checklist de aceite de cada versão
+- [ ] Backup + restore validado; identificar origem e hash de cada artefato.
+- [ ] Sintaxe/JSON/integridade ZIP verificados; testes de API, auth e dados persistentes.
+- [ ] PWA pública, PWA local, plugin em **PC1 e PC Playback**, EXE, /health e heartbeat.
+- [ ] Enviar foto no PC Playback -> PWA -> baixar no plugin/PWA PC1; excluir em um cliente -> desaparecer de todos -> não reaparecer.
+- [ ] Card com capa, pessoa/oportunidade, controles e confirmação do player; som só no PC Playback.
+- [ ] Dois hinos de uma pessoa -> um grupo, ordem Setlist correta, retornos íntegros; X não ressuscita.
+- [ ] Personalização com foto consistente em ambos PCs após reinícios.
+- [ ] Publicação GitHub com asset efetivamente baixável, hash compatível e manifesto correto; rollback documentado.
+- [ ] Resultado de campo registrado (versão, data, logs, evidência, aprovação/reprovação).
+
+## Estado na criação deste documento
+- Em 29/11 o repositório possui `updates/test.json` com `state: paused` apontando HF12-RC1-PLAY-PWA-ACTIONS-HF2 e erro 502, e `updates/candidates/hf12-hf7-chat-play.json` marcado `draft_not_installed`.
+- A instalação de HF8 Playback no Samsung foi relatada em conversa anterior; **verificar no dispositivo** antes de assumir que os bytes dessa base já foram publicados.
+- O manifesto `updates/plugin-test.json` indica plugin 0.4.50 HF8 Compacto como candidato disponível, **não homologado**.
+- GitHub `main` contém código histórico 08G-C3 segundo README; não confundir com instalação recente.
+- Referências: `docs/REQUISITOS-CONSOLIDADOS-2026-11-27.md`, `docs/PLANO-UI-PENDENCIAS-2026-11-24.md`, `updates/candidates/hf12-hf7-chat-play.json`, issue #8.
