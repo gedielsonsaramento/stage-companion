@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "product": "stage-companion",
+  "channel": "test",
+  "state": "paused",
+  "version": "HF12-RC1-PLAY-PWA-ACTIONS-HF2",
+  "message": "Canal de testes publicado, mas sem release de instalacao homologada. Nenhum arquivo deve ser instalado automaticamente.",
+  "published_at": "2026-11-29"
+}
