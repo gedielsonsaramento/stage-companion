@@ -26,6 +26,15 @@
 - [ ] Validar animação do clipe de anexar também no plugin (referência visual já discutida), sem atrapalhar uso rápido.
 - [ ] Testar editar mensagem/link e reassociar pessoa/hino sem perder links ou criar duplicações.
 
+## P0/P1 — Bug aberto: plugin não consegue atualizar pelo GitHub (29/11/2026)
+- [ ] **FALHA CONFIRMADA PELO OPERADOR:** o plugin ainda não atualiza corretamente. Não considerar o atualizador funcional só porque o manifesto `updates/plugin-test.json` marca 0.4.50 HF8 Compacto como `available`.
+- [ ] Identificar em **PC1 e PC Playback** versão/build instalada, botão utilizado, estado mostrado e logs: consulta do manifesto, comparação semântica da versão, URL do asset, download, validação SHA-256, importação/instalação no Spresenter e reinicialização/reabertura necessária.
+- [ ] Separar estados visíveis: **Verificando → Atualização disponível → Baixando → Arquivo verificado → Pronto para instalar / Instalado → Reiniciar para ativar**. Em falha, indicar etapa e motivo; não mostrar sucesso sem conferir versão efetiva após reabertura.
+- [ ] Verificar permissões e mecanismo suportado para instalação de plugin pelo Spresenter; quando importação automática não for suportada, oferecer download validado e instrução manual explícita, sem alegar instalação automática.
+- [ ] Garantir botão de atualizar/sincronizar responsivo e sem travamento, requisições com timeout/retry, URL de release válida, cache/versão nova e rollback para versão anterior.
+- [ ] Executar teste real de ponta a ponta nos dois PCs: nova release de teste publicada → detecção → download → hash → instalação/importação → reabertura → versão confirmada, sem perder configurações, Setlist, Chat/Links, Harpa ou retorno.
+- [ ] Capturar log específico de atualização e resultado; até lá manter **status: bug aberto, causa ainda não confirmada**.
+
 ## P1 — Contrato final dos cards de playback e permissões
 - [ ] Card mantém **capa/arte do álbum** para identificação visual; **não embute reprodução visual do vídeo**.
 - [ ] Mostrar título, intérprete, origem/link, status, progresso/duração (quando disponíveis), erro e último controlador discreto.
