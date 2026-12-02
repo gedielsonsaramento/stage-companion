@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "product": "stage-companion",
+  "channel": "pwa-hf9-test",
+  "state": "awaiting_release_asset",
+  "version": "HF9-CANDIDATE",
+  "asset_url": "https://github.com/gedielsonsaramento/stage-companion/releases/download/pwa-hf9-samsung-test/StageCompanion-Samsung-HF9-CANDIDATA.py",
+  "sha256": "5db40998824520443e915b065903db232e0a4ca32766997af15e15d20d4f8d74",
+  "bytes": 473749,
+  "source_sha256": "a8919e8efb8ca258a769c6e92442188150a3a453d72f597db3cc6cce26a0edff",
+  "message": "Nao habilitar ate release asset existir e ser verificado. Requer instalacao confirmada no Samsung, rollback disponivel."
+}
