@@ -1,0 +1,62 @@
+name: Publicar release Samsung no canal automatico
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  promote:
+    if: \${{ startsWith(github.event.release.tag_name, 'pwa-hf') }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: stage-samsung-auto-channel
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validar release e gerar manifesto
+        env:
+          EVENT_PATH: \${{ github.event_path }}
+        run: |
+          python3 - <<'PY'
+          import ast, hashlib, json, os, pathlib, re, urllib.request
+          event=json.loads(pathlib.Path(os.environ['EVENT_PATH']).read_text())['release']
+          tag=event['tag_name']
+          match=re.fullmatch(r'pwa-hf([0-9]+)-samsung-test',tag)
+          if not match: raise SystemExit('Tag fora do canal automatico: '+tag)
+          version='HF'+match.group(1)
+          expected_name='StageCompanion-Samsung-'+version+'-CANDIDATA.py'
+          assets=[a for a in event['assets'] if a['name']==expected_name]
+          if len(assets)!=1: raise SystemExit('Exatamente um asset Python e necessario')
+          url=assets[0]['browser_download_url']
+          prefix='https://github.com/gedielsonsaramento/stage-companion/releases/download/'+tag+'/'
+          if not url.startswith(prefix): raise SystemExit('URL de asset invalida')
+          data=urllib.request.urlopen(url,timeout=50).read()
+          if not 200000<len(data)<2000000: raise SystemExit('Tamanho Python fora do esperado')
+          ast.parse(data,filename=expected_name)
+          build_list=re.findall(rb'"build":\s*"([A-Za-z0-9._-]+)"',data)
+          if not build_list: raise SystemExit('Build nao encontrado no /health')
+          build=build_list[-1].decode()
+          if ('hf'+match.group(1)) not in build: raise SystemExit('Build nao corresponde a tag')
+          channel=pathlib.Path('updates/auto/channel.json')
+          current=json.loads(channel.read_text())
+          old=int(re.fullmatch(r'HF([0-9]+)',current['version']).group(1))
+          if int(match.group(1))<=old: raise SystemExit('Versao nao e mais nova que a atual')
+          digest=hashlib.sha256(data).hexdigest()
+          remote_digest=assets[0].get('digest','')
+          if remote_digest and remote_digest != 'sha256:'+digest: raise SystemExit('Digest divergente do GitHub')
+          new=dict(schema=1,channel='samsung-test-auto',enabled=True,version=version,
+                   asset_url=url,sha256=digest,previous_sha256=current['sha256'],
+                   build=build,notes='Promovido automaticamente apos release validada. Instalacao Samsung 03:00-04:59 BRT.')
+          channel.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n')
+          print('Novo canal:',version,digest,build)
+          PY
+      - name: Publicar manifesto verificado
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add updates/auto/channel.json
+          git diff --cached --quiet && exit 0
+          git commit -m "auto: promover release Samsung validada"
+          git push origin HEAD:main
