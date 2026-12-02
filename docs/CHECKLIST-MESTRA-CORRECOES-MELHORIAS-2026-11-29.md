@@ -51,7 +51,10 @@
 - [ ] Inspecionar a implementação da identificação do receptor na PWA/servidor: persistência de device ID e autorização, storage (localStorage/IndexedDB/cookie), sessão expirada, API de registro/heartbeat, inicialização/recuperação e limpeza no unload/close.
 - [ ] Restaurar associação do **mesmo dispositivo autorizado** após reabrir e reconectar, com estado consistente no plugin/EXE; **não persistir privilégios apenas por nome do dispositivo** e não expor tokens inseguros no navegador.
 - [ ] Distinguir vínculo/seleção de receptor persistente de **desbloqueio de áudio/vídeo**, que pode exigir novo clique por sessão do navegador; nunca fazer autoplay ao reabrir.
-- [ ] Testes: fechar somente aba → reabrir no mesmo navegador/perfil; recarregar F5; reiniciar navegador e PC; perda e volta da rede; desativação explícita (deve realmente desvincular); múltiplas PWAs (não escolher receptor errado).
+- [x] **F5 no PC Fernanda:** usuário confirmou que o vínculo **permanece** ao atualizar manualmente a página; a autorização de áudio/vídeo precisa ser acionada novamente após recarregar. Não tratar automaticamente essa exigência do navegador como falha do vínculo.
+- [x] **Fechar e reabrir a página:** usuário confirmou que o vínculo **não persiste**; bug permanece aberto.
+- [ ] Testes restantes: reiniciar navegador e PC; perda e volta da rede; desativação explícita (deve realmente desvincular); múltiplas PWAs (não escolher receptor errado).
+- [ ] Corrigir recuperação do vínculo após fechamento da aba, sem reproduzir automaticamente; manter o desbloqueio de áudio/vídeo por gesto do usuário quando necessário.
 - [x] **TESTE DE CAMPO PC FERNANDA:** operador confirmou que **todos os comandos disponíveis de reprodução foram testados e funcionaram**, inclusive Parar, além de Play, Pause e Retomar. Escopo: ambiente de teste PC Fernanda, com a PWA aberta e vínculo ativo. **Não** implica aprovação da persistência do vínculo nem do teste entre computadores.
 - [ ] Validar comando Parar e demais controles novamente após recuperação automática do vínculo, bem como PC1→PC Playback da igreja; não confundir teste de uma máquina com homologação multi-PC.
 
