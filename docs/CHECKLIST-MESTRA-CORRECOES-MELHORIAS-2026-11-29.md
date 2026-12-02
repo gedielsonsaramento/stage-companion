@@ -1,3 +1,11 @@
+## HF12 — Play/Pausar em botão único (02/12/2026)
+- [ ] Na PWA Samsung, **substituir botões Play e Pausar separados por um único botão de transporte iOS alternável**: `▶ Play` quando parado/pausado e `Ⅱ Pausar` enquanto reproduz.
+- [ ] O estado deve vir do **receptor Playback autenticado** (estado confirmado por API/evento), não apenas alternar visualmente ao clicar ou confiar no nome/identidade local; lidar com Play/Pausar vindo de outro dispositivo e falhas de ACK.
+- [ ] Permanecem `■ Parar` e `↤ Início`; remover -10/+10 e Copiar link; controles só no receptor autorizado.
+- [ ] Para playback em andamento, cada card de mensagem deve refletir se é a mídia ativa antes de mostrar ícone Pausar; card de outra música permanece em Play.
+- [ ] Preservar o botão de **Instalar atualização** no painel administrativo do Samsung, com confirmação explícita, autenticação administrativa real, estado/progresso e uso do atualizador OTA existente; nunca disponibilizar ação destrutiva à PWA de recepção.
+- [ ] HF12 também corrige o tamanho do iframe no mobile, rolagem aninhada e composer/clipe; sem alterações no plugin/EXE por enquanto.
+
 ## HF11 — comparação desktop x celular (02/12/2026)
 - [x] Nova captura desktop Edge da PWA HF11: controles Play/Pausar/Parar/Início em estilo iOS **aparecem corretamente** no card Playback, além de Abrir/Editar vínculo/Compartilhar.
 - [x] Comparando com screenshot Android Chrome anterior: no celular tais controles não aparecem no mesmo card, apesar de a UI indicar `Receptor autorizado`; conferir quebra responsiva, estado de identidade e condição de exibição antes de declarar bug do controle.
