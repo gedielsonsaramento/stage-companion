@@ -1,3 +1,11 @@
+## Atualizacao automatica Samsung — infraestrutura no GitHub (02/12/2026)
+- [x] Publicados `updates/auto/channel.json` (HF10 homologada), `updates/auto/stage-auto-update.sh`, `updates/auto/INSTALAR-ATUALIZADOR.sh` e `.github/workflows/promote-samsung-release.yml`.
+- [x] Documentado processo e limitações em `docs/ATUALIZACAO-AUTOMATICA-SAMSUNG.md`.
+- [ ] Executar **instalação única** do monitor no Termux e confirmar `--status` e processo ativo. A infraestrutura GitHub sozinha não prova que o Samsung está observando o canal.
+- [ ] Validar na próxima release HF11: GitHub Actions promove automaticamente o manifesto e Samsung instala em janela 03:00–04:59 (BRT), com backup e rollback.
+- [ ] A publicação do asset binário pelo GitHub ainda não é automatizada a partir do código-fonte; implementar pipeline separado antes de prometer zero intervenção de ponta a ponta.
+- [ ] Exige validação de permissões do GitHub Actions e do Termux:Boot em reinicialização real. Não alterar a HF10 atual até próxima release validada.
+
 ## HF10 Samsung — homologação funcional em campo (02/12/2026)
 - [x] HF10 instalada no Samsung; `/health` confirmou `mobile-r8-r18-6-rp1-hf12-rc1-hf10-edit-compact-candidate`; backup HF9 preservado em `$HOME/stage-hf10-backups/stage_server_0_6B-before-hf10-20261202-001123.py`.
 - [x] Usuário confirmou **7 de 7 testes funcionais aprovados, sem falhas relatadas**: (1) editar mensagem própria; (2) salvar edição com sincronização; (3) excluir mensagem própria; (4) restringir edição e exclusão por autoria; (5) vínculo simplificado apenas por nome; (6) configurações organizadas na engrenagem; (7) preservar funções da HF9.
