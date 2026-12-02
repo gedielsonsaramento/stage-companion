@@ -1,3 +1,12 @@
+## HF11 PWA Samsung — candidata preparada offline (02/12/2026)
+- [x] Base HF10 homologada `315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5`; candidata HF11 `686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243` (gerada offline, **não instalada**).
+- [x] Implementados na candidata: controles PWA Play/Pausar/Parar/Início estilo iOS, remoção de Copiar link e -10/+10, status Playback compacto, Desativar dentro da engrenagem e API local-control com comando restart autorizado.
+- [x] Python e 3 scripts JS passaram sintaxe; 16 verificações offline de autoria HF10 e asserções do contrato transport passaram; ZIP candidato íntegro.
+- [x] Publicados metadados `updates/candidates/hf11-pwa-samsung.json` e instruções `docs/HF11-PWA-SAMSUNG-PLANO-E-TESTES.md`.
+- [ ] Publicar os binários na release `pwa-hf11-samsung-test` com GitHub CLI autenticado; **não** habilitar OTA antecipadamente; observar workflow de promoção.
+- [ ] Testar aplicação automática OTA durante janela e confirmar `/health`, Playback completo (Início, Parar, Pausar), edição/exclusão, Harpa, sincronização e controles somente no receptor autenticado. Somente então homologar.
+- [ ] Plugin e EXE fora do escopo desta revisão.
+
 ## Ativação do monitor OTA Samsung confirmada (02/12/2026)
 - [x] Usuário executou `INSTALAR-ATUALIZADOR.sh` no Samsung; retorno `[OK] Termux:Boot configurado` e `[OK] Monitor iniciado; HF10 nao foi reinstalada`.
 - [x] `--status` confirmou SHA ativo HF10 `315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5`, leitura de canal HF10 e `[OK] HF10 ja instalada; nenhuma acao`.
