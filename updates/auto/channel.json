@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "channel": "samsung-test-auto",
+  "enabled": true,
+  "version": "HF10",
+  "asset_url": "https://github.com/gedielsonsaramento/stage-companion/releases/download/pwa-hf10-samsung-test/StageCompanion-Samsung-HF10-CANDIDATA.py",
+  "sha256": "315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5",
+  "previous_sha256": "5db40998824520443e915b065903db232e0a4ca32766997af15e15d20d4f8d74",
+  "build": "mobile-r8-r18-6-rp1-hf12-rc1-hf10-edit-compact-candidate",
+  "notes": "HF10 baseline. Window 03:00-04:59 America/Sao_Paulo."
+}
