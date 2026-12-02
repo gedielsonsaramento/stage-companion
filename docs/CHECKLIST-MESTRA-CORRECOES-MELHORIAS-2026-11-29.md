@@ -1,3 +1,10 @@
+## HF11 — comparação desktop x celular (02/12/2026)
+- [x] Nova captura desktop Edge da PWA HF11: controles Play/Pausar/Parar/Início em estilo iOS **aparecem corretamente** no card Playback, além de Abrir/Editar vínculo/Compartilhar.
+- [x] Comparando com screenshot Android Chrome anterior: no celular tais controles não aparecem no mesmo card, apesar de a UI indicar `Receptor autorizado`; conferir quebra responsiva, estado de identidade e condição de exibição antes de declarar bug do controle.
+- [ ] Em desktop há duas áreas de rolagem internas (player YouTube e chat), painel de vídeo alto e desperdício vertical.
+- [ ] Priorizar HF12 de PWA Samsung: layout responsivo para smartphone e desktop, cabeçalho Playback menor, botões acessíveis no celular, menos rolagem aninhada, composer compacto sem comprometer clique e animação do clipe.
+- [ ] Conservar autorização de controle exclusivamente no receptor e player YouTube com apresentação compatível com o serviço; não alterar plugin/EXE até encerrar a PWA.
+
 ## HF11 — evidência visual no celular e ajustes HF12 (02/12/2026)
 - [x] Captura real da PWA HF11 em Chrome Android recebida e analisada. Os 6 testes funcionais anteriormente aprovados permanecem registrados.
 - [ ] **Reprovado visual:** o painel `PC Playback · Vídeo ativo` ainda ocupa grande parte da altura do celular, incluindo aviso `Áudio e vídeo ativados` e iframe grande com rolagem interna; não cumpre objetivo de liberar espaço para Chat/Links.
