@@ -1,3 +1,11 @@
+## HF11 — evidência visual no celular e ajustes HF12 (02/12/2026)
+- [x] Captura real da PWA HF11 em Chrome Android recebida e analisada. Os 6 testes funcionais anteriormente aprovados permanecem registrados.
+- [ ] **Reprovado visual:** o painel `PC Playback · Vídeo ativo` ainda ocupa grande parte da altura do celular, incluindo aviso `Áudio e vídeo ativados` e iframe grande com rolagem interna; não cumpre objetivo de liberar espaço para Chat/Links.
+- [ ] **Reprovado visual:** card YouTube mostra `Abrir`, `Editar`, `Compartilhar`, mas não apresenta os botões Play/Pausar/Parar/Início estilo iOS na captura do receptor autorizado.
+- [ ] **Ajuste extra HF12:** reduzir área do clipe animado e campo de composição, preservando toque/acessibilidade e animação.
+- [ ] HF12 Samsung/PWA: barra de estado compacta; receptor com vídeo recolhível *sem ocultar indevidamente o iframe durante reprodução*; controles iOS visíveis somente ao receptor autorizado; altura adaptada a telas estreitas; rolagem única do histórico. Preservar funções HF11 (reprodução, início 0:00, auth, editar/excluir, Harpa e Oportunidade).
+- **Status:** HF11 instalada com sucesso, **6/8 testes**: dois critérios visuais não aprovados. Não homologar integralmente ainda. Plugin e EXE continuam fora do escopo.
+
 ## HF11 — testes em campo: 6/8 aprovados (02/12/2026)
 - [x] Removidos os controles Copiar link, -10s e +10s.
 - [x] Comando Início retorna o Playback para 0:00.
