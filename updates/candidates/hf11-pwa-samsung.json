@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "version": "HF11",
+  "channel": "samsung-test-auto",
+  "state": "candidate_created_not_released",
+  "release_tag": "pwa-hf11-samsung-test",
+  "asset_name": "StageCompanion-Samsung-HF11-CANDIDATA.py",
+  "sha256": "686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243",
+  "previous_sha256": "315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5",
+  "build": "mobile-r8-r18-6-rp1-hf12-rc1-hf11-ios-playback-candidate",
+  "changes": [
+    "PWA iOS-style Play/Pausar/Parar/Inicio controls",
+    "remove Copiar link",
+    "no -10s or +10s controls in PWA",
+    "compact embedded playback header",
+    "deactivate playback from gear only",
+    "server restart local-control permission"
+  ],
+  "test_status": "Python and embedded JS syntax checked, HF10 ownership mock 16 assertions, static transport checks",
+  "release_requires": "Authenticated gh CLI publishing step; GitHub Actions then promotes OTA channel; smartphone auto-checks at intervals during maintenance window"
+}
