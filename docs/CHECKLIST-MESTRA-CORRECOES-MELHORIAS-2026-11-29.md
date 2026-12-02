@@ -1,3 +1,9 @@
+## HF11 — publicação e promoção OTA confirmadas (02/12/2026)
+- [x] Release `pwa-hf11-samsung-test` publicada; asset `StageCompanion-Samsung-HF11-CANDIDATA.py` registrado com SHA256 `686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243`.
+- [x] GitHub Actions promoveu `updates/auto/channel.json` para `version: HF11`, `previous_sha256: 315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5`, `build: mobile-r8-r18-6-rp1-hf12-rc1-hf11-ios-playback-candidate`.
+- [ ] Confirmar instalação automatizada no Samsung pela saída `--status` e `curl http://127.0.0.1:8080/health`; publicação e promoção **não comprovam instalação**.
+- [ ] Testar HF11 em campo (Playback / Início / pausa / fim, interfaces, autorização, regressões HF10), antes de homologar.
+
 ## HF11 PWA Samsung — candidata preparada offline (02/12/2026)
 - [x] Base HF10 homologada `315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5`; candidata HF11 `686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243` (gerada offline, **não instalada**).
 - [x] Implementados na candidata: controles PWA Play/Pausar/Parar/Início estilo iOS, remoção de Copiar link e -10/+10, status Playback compacto, Desativar dentro da engrenagem e API local-control com comando restart autorizado.
