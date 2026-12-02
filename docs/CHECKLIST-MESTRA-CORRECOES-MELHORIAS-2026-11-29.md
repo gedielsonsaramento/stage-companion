@@ -1,3 +1,15 @@
+## HF12 — testes em campo: 7/8 aprovados (02/12/2026)
+- [x] Play e Pausar unificados em um botão, alternando corretamente.
+- [x] Parar e Início funcionam.
+- [x] Painel Playback está mais compacto no celular.
+- [x] Controles aparecem no celular quando receptor autorizado.
+- [x] Botão `Instalar atualização` aparece em `Nome e vínculo → Atualizações Samsung` (somente visibilidade testada; não foi testada instalação pelo botão).
+- [x] Harpa e Oportunidade de Louvor continuam funcionando.
+- [x] Mensagens, edição, exclusão e compartilhamento funcionam.
+- [ ] Chat/Links ter mais espaço **e** não apresentar rolagens internas desnecessárias: usuário marcou como "pendente ou com falha", sem detalhar qual comportamento; solicitar captura e distinguir não testado de reprovado.
+- **Resultado:** HF12 instalada; 7/8 testes aprovados (87,5%). Manter componentes funcionais estáveis; correção de layout somente após diagnóstico. Sem alterações no plugin/EXE.
+- [ ] Validar ação real do botão `Instalar atualização` no futuro com release disponível e autenticação administrativa, além do estado exibido quando não há atualização.
+
 ## HF12 Samsung — instalação e health confirmados (02/12/2026)
 - [x] Operador executou `--check`: HF12 detectada com base ativa HF11 (SHA `686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243`).
 - [x] Operador executou `--apply-now` em 02/12/2026 às 06:42; download e instalação concluídos, backup HF11 `$HOME/stage-auto-update/backups/server_before_HF12-20261202-064233.py`.
