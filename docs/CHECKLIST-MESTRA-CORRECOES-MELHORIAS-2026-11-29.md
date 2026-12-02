@@ -1,3 +1,10 @@
+## HF13 — release e canal OTA promovidos (02/12/2026)
+- [x] Usuário executou publicador corrigido e publicou release `pwa-hf13-samsung-test` com assets ZIP e `StageCompanion-Samsung-HF13-CANDIDATA.py` (SHA256 `aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40`).
+- [x] Consulta direta GitHub confirmou `updates/auto/channel.json` já promovido para `HF13`, com `previous_sha256=6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab` (HF12).
+- [ ] Confirmar instalação no Samsung via `--status` e `/health`. Publicação/promoção não equivalem a instalação.
+- [ ] Testar pareamento de múltiplos controles remotos e revogação, visibilidade do código, interface compacta mobile/desktop e consulta/instalação protegida pelo widget; preservar um único receptor Playback ativo.
+- [ ] Manter backup HF12 e testar regressões do Playback, Chat/Links, Harpa e Oportunidade antes de homologar HF13.
+
 ## HF13 Samsung — candidata montada para campo (02/12/2026)
 - [x] Gerada candidata HF13 Samsung/PWA a partir da HF12, SHA256 `aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40` e build `mobile-r8-r18-6-rp1-hf13-remotes-ui-candidate`.
 - [x] **Controles remotos múltiplos**: tokens de controle remoto individuais e persistentes; validação de dois controladores sobre mesmo receptor, sem assumir a saída de áudio/vídeo, revogação individual.
