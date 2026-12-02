@@ -1,3 +1,15 @@
+## HF13 Samsung — candidata montada para campo (02/12/2026)
+- [x] Gerada candidata HF13 Samsung/PWA a partir da HF12, SHA256 `aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40` e build `mobile-r8-r18-6-rp1-hf13-remotes-ui-candidate`.
+- [x] **Controles remotos múltiplos**: tokens de controle remoto individuais e persistentes; validação de dois controladores sobre mesmo receptor, sem assumir a saída de áudio/vídeo, revogação individual.
+- [x] **Pareamento**: duração do código no servidor aumentada a 10min, código específico para controle remoto autorizado e relógio na PWA; o plugin poderá continuar ocultando seu código antes do prazo até ser atualizado.
+- [x] **Layout**: opções em overlay, compositor e botões compactos; inspeção estática Chromium Android 390x844 e desktop 1280x800, iframe visível >=200px.
+- [x] **Atualizações**: consulta de versão read-only sem credencial; instalar permanece com token PC e confirmação + OTA protegido. Segurança API testada localmente.
+- [x] Sintaxe Python + 3 JS validada, testes de API isolados e pacotes ZIP íntegros. Documentação `docs/HF13-PWA-SAMSUNG-CANDIDATA.md` e manifesto candidato publicados.
+- [ ] Publicar release binária HF13 somente quando pronto para permitir janela OTA; **HF12 permanece instalada**.
+- [ ] Testes de campo HF13 em celulares reais (2 controladores, código, visual, YouTube, troca de comandos, versão/status, reprodução, chat, Harpa, Oportunidade), após instalação.
+- [ ] **Ainda não há vários receptores Playback reproduzindo simultaneamente**; backend mantém receptor único ativo. Decidir e implementar suporte a múltiplos receptores só após arquitetura de seleção de destino, sem regressão.
+- [ ] Plugin e EXE ainda não atualizados; planejar correção da duração visual do código no plugin.
+
 ## Pós-HF12 — pareamento múltiplo, layout e atualizações Samsung (02/12/2026)
 - [ ] **Bug de vínculo:** ao já existir PC Playback vinculado, o código mostrado ao vincular outro dispositivo/controle remoto some rapidamente; identificar na implementação se há timer, troca de estado global, polling/status de receptor ou corrida de sincronização. Não inventar hipótese como diagnóstico confirmado. Código de pareamento com prazo explícito e relógio visível, independente por dispositivo; botão **Gerar novo código** e feedback de expiração/uso, sem reduzir autenticação.
 - [ ] **Múltiplos dispositivos:** esclarecer e implementar papéis separados: receptor(es) de reprodução versus controladores remotos, lista de dispositivos autorizados com nome/status e gerenciamento individual. Não permitir que um controlador assuma Playback ou que 2 players reproduzam sem política explícita.
