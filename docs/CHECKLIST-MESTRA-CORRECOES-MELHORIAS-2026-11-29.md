@@ -1,3 +1,11 @@
+## HF10 Samsung — instalada, aguardando testes funcionais (02/12/2026)
+- [x] Release experimental `pwa-hf10-samsung-test` publicada com ZIP e Python, SHA-256 Python `315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5`.
+- [x] Instalador via GitHub `--check` reconheceu HF9, validou hash e sintaxe; `--apply` instalou HF10 e reiniciou normalmente.
+- [x] `/health` local: `mobile-r8-r18-6-rp1-hf12-rc1-hf10-edit-compact-candidate`, `ok:true`; Nginx e SSH ativos.
+- [x] Backup HF9 criado: `$HOME/stage-hf10-backups/stage_server_0_6B-before-hf10-20261202-001123.py`.
+- [ ] Testar em campo: edição na caixa principal, menus apenas nomes, configurações na engrenagem, editar/excluir próprias mensagens e restrições de autoria.
+- [ ] Regressão: Harpa, Playback, chat, PWA pública, dois PCs, anexos, PWA local; não confundir health OK com homologação funcional.
+
 ## HF9 Samsung — homologação funcional em campo (01/12/2026)
 - [x] Release de testes `pwa-hf9-samsung-test` publicada com ZIP e Python e SHA-256 verificados; instalador GitHub `updates/installers/instalar-hf9-samsung.sh` executado com `--check` e `--apply`.
 - [x] Samsung reiniciado e `/health` confirmou `mobile-r8-r18-6-rp1-hf12-rc1-hf9-candidate`; backup HF8 preservado em `$HOME/stage-hf9-backups/stage_server_0_6B-before-hf9-20261201-232641.py`.
