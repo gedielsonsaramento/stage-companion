@@ -58,6 +58,27 @@
 - [x] **TESTE DE CAMPO PC FERNANDA:** operador confirmou que **todos os comandos disponíveis de reprodução foram testados e funcionaram**, inclusive Parar, além de Play, Pause e Retomar. Escopo: ambiente de teste PC Fernanda, com a PWA aberta e vínculo ativo. **Não** implica aprovação da persistência do vínculo nem do teste entre computadores.
 - [ ] Validar comando Parar e demais controles novamente após recuperação automática do vínculo, bem como PC1→PC Playback da igreja; não confundir teste de uma máquina com homologação multi-PC.
 
+## P1 — PWA Playback e Chat/Links: layout final e exclusão própria (01/12/2026)
+- [ ] **PWA nova:** cards compactos com **capa do álbum**, música/intérprete, Pessoa/Oportunidade associada, status real, progresso quando disponível, Play/Pause/Retomar/Parar; sem apresentação de vídeo dentro dos cards ou painel visual de controle. Manter reprodutor subjacente tecnicamente compatível; verificar restrições de YouTube/iframe antes de ocultar vídeo.
+- [ ] **Mensagem própria:** mostrar **X** discreto somente nas mensagens enviadas pela sessão/identidade autorizada desta PWA; exigir confirmação quando necessário; validar permissão **no servidor**, nunca confiar apenas na aparência ou no ID exibido.
+- [ ] **Exclusão persistente:** após excluir mensagem própria, refletir na PWA, plugin e demais clientes; não reaparecer em polling, snapshot, reconexão ou reinício. Preservar biblioteca de playback e anexos ainda referenciados conforme política definida.
+- [ ] **Layout responsivo** tanto na PWA pública Samsung quanto na PWA local do EXE; não confundir atualização de uma com outra. Revisar barra de envio compacta, botões acessíveis e feedback.
+- [ ] **Persistência do vínculo:** F5 preserva vínculo (confirmado); fechar e reabrir página perde vínculo (bug). Corrigir identificação e recuperação segura sem autoplay; desbloqueio de áudio/vídeo após atualização pode exigir nova interação do navegador.
+- [ ] Testar novamente todos os comandos após alterações de UI e verificar playback real no receptor vinculado; controles da portaria/recepção continuam proibidos.
+- [ ] Validar no PC Fernanda e depois PC1 → PC Playback da igreja antes de homologar.
+
+## P1 — Atualizador do plugin: descobertas comprovadas em 01/12/2026
+- [x] Plugin **0.4.49** detecta a release **0.4.50 HF8 Compacto** no GitHub.
+- [x] Download **pelo próprio plugin** existe em `%LOCALAPPDATA%\StageCompanion\updates\plugin-test\StageCompanion-Plugin-0.4.50-TESTE.zip`, conforme `Test-Path`.
+- [x] SHA-256 desse arquivo **igual** ao manifesto: `99496d3076737f01dd7a754937f143383d7c7c75a36c6c476e4c18d755c33bb5`.
+- [x] Diagnóstico externo Windows validou manifesto, download, 159761 bytes, SHA-256 e 20 entradas ZIP.
+- [x] Script de **preparação assistida** validou ZIP e indicou importação manual; ainda **não instala** por conta própria.
+- [x] Importação no Spresenter PC Fernanda: gerenciador mostra **0.4.50 em execução**; manifesto instalado declara `0.4.50` e HF8, interface `dist/ui/index.html` contém HF8/Playback.
+- [x] `dist/code.js` ainda contém strings internas `0.4.49` / `HF12-RC1-CHAT-PLAY-HF7` em cabeçalho de diagnóstico e `PLUGIN_INIT`; diferenciar **manifesto/pacote** de **build do núcleo**, e corrigir apresentação confusa de versão.
+- [ ] **Pendente:** atualizar/instalar dentro do fluxo do plugin com confirmação e método suportado, sem PowerShell/manual; backup/rollback e validação pós-reinício.
+- [ ] **Pendente:** melhorar mensagens de status do atualizador; não tratar download como falha nem pacote instalado como código de núcleo atualizado.
+- [ ] **Pendente:** comprovar atualização nos dois PCs e preservar as rotinas aprovadas da Setlist, Harpa, Chat/Links e retornos.
+
 ## P1 — Integração obrigatória: vínculo PWA Playback + comandos + novo layout
 - [ ] **Vincular PWA Playback ao PC de reprodução correto:** cadastro/identificação do dispositivo, confirmação visual no plugin e EXE, persistência após reinício e reconexão, atualização de estado online/offline. Não confundir PC Playback com servidor principal ou computador controlador.
 - [ ] **Selecionar/destinar PC Playback autorizado:** plugin PC Vídeo e EXE PC Áudio enviam comando ao mesmo dispositivo vinculado; PWA Portaria/Recepção não reproduz nem controla remotamente.
