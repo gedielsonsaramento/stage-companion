@@ -46,6 +46,14 @@
 - [ ] Não confirmar Play/Pause apenas pelo clique; receber ACK e estado do player, expor offline/falha; deduplicar comandos, descartar comandos antigos.
 - [ ] Manter biblioteca de playback independente do histórico; **Limpar conversa não apaga playbacks**; excluir card não apaga música nem grupo da Setlist.
 
+## P1 — BUG DE CAMPO: vínculo Playback não persiste após fechar/reabrir a PWA (01/12/2026)
+- [ ] **REPRODUZIDO:** no PC Fernanda, com plugin 0.4.50 HF8 e PWA HF8 Playback, Play/Pause/Retomar e retorno de estado funcionaram com a página aberta, porém ao fechar e reabrir a página a associação do dispositivo Playback desaparece.
+- [ ] Inspecionar a implementação da identificação do receptor na PWA/servidor: persistência de device ID e autorização, storage (localStorage/IndexedDB/cookie), sessão expirada, API de registro/heartbeat, inicialização/recuperação e limpeza no unload/close.
+- [ ] Restaurar associação do **mesmo dispositivo autorizado** após reabrir e reconectar, com estado consistente no plugin/EXE; **não persistir privilégios apenas por nome do dispositivo** e não expor tokens inseguros no navegador.
+- [ ] Distinguir vínculo/seleção de receptor persistente de **desbloqueio de áudio/vídeo**, que pode exigir novo clique por sessão do navegador; nunca fazer autoplay ao reabrir.
+- [ ] Testes: fechar somente aba → reabrir no mesmo navegador/perfil; recarregar F5; reiniciar navegador e PC; perda e volta da rede; desativação explícita (deve realmente desvincular); múltiplas PWAs (não escolher receptor errado).
+- [ ] Confirmar Play/Pause/Retomar já aprovados **apenas no cenário PC Fernanda**, sem declarar homologação de parar, persistência ou controle PC1→PC Playback da igreja.
+
 ## P1 — Integração obrigatória: vínculo PWA Playback + comandos + novo layout
 - [ ] **Vincular PWA Playback ao PC de reprodução correto:** cadastro/identificação do dispositivo, confirmação visual no plugin e EXE, persistência após reinício e reconexão, atualização de estado online/offline. Não confundir PC Playback com servidor principal ou computador controlador.
 - [ ] **Selecionar/destinar PC Playback autorizado:** plugin PC Vídeo e EXE PC Áudio enviam comando ao mesmo dispositivo vinculado; PWA Portaria/Recepção não reproduz nem controla remotamente.
