@@ -107,6 +107,14 @@
 - [ ] Mostrar envio, recebimento, sincronização, conexão, download, erro/retry e atualização por feedback discreto.
 - [ ] Manter opção de enviar sem associação; edição posterior e reatribuição sem perda de vínculo.
 
+## Candidata HF9 PWA Samsung gerada offline (01/12/2026) — NÃO INSTALADA
+- [~] Base real Samsung HF8 coletada do caminho `storage/downloads/stage_server_0_6B.py`; SHA-256 original `a8919e8efb8ca258a769c6e92442188150a3a453d72f597db3cc6cce26a0edff`.
+- [~] Candidata HF9 **somente PWA/servidor Samsung** produzida nesta conversa, SHA-256 do Python `5db40998824520443e915b065903db232e0a4ca32766997af15e15d20d4f8d74` (arquivo de teste, **não publicado no GitHub nem instalado**).
+- [x] Verificações estáticas offline: sintaxe Python, sintaxe JavaScript embutido, integridade ZIP, teste mock de autoria por HMAC, veto de exclusão por outro dispositivo, concorrência `edit_rev`, exclusão persistente em estado de chat.
+- [~] Implementado no candidato: gesto de fechar Harpa limitado à alça; intenção Playback persistida ao fechar/reabrir; nome Playback abre configuração, mas pareamento inicial ainda seguro via operador; Play/Pause/Parar nos cards somente no receptor com token autorizado; botão X apenas em **novas** mensagens com prova de autoria da PWA pública.
+- [ ] Testes reais com navegador/Termux e dois PCs; atualizações da PWA local/EXE, inicialização sem código e novo atualizador do plugin; não marcar como aprovados.
+- [ ] Reprodutor YouTube ainda visível no receptor devido a limitações do player; **sem vídeo embutido nos cards**; não confundir compactação do topo com remoção do iframe de reprodução.
+
 ## P1 — BUG PWA Harpa Cristã: painel desliza durante reordenação (01/12/2026)
 - [ ] **RELATO DE CAMPO:** após preencher a lista de hinos da Harpa na PWA, arrastar um hino para reordenar causa o deslocamento vertical indesejado do painel deslizante (sobe/desce), dificultando a operação.
 - [ ] **Contrato de interação:** manter o painel fixo/aberto enquanto o usuário rola ou arrasta itens da lista; o gesto de arrastar um hino deve pertencer exclusivamente ao reordenador interno.
