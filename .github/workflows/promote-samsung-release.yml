@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   promote:
-    if: \${{ startsWith(github.event.release.tag_name, 'pwa-hf') }}
+    if: ${{ startsWith(github.event.release.tag_name, 'pwa-hf') }}
     runs-on: ubuntu-latest
     concurrency:
       group: stage-samsung-auto-channel
@@ -17,7 +17,7 @@ jobs:
           ref: main
       - name: Validar release e gerar manifesto
         env:
-          EVENT_PATH: \${{ github.event_path }}
+          EVENT_PATH: ${{ github.event_path }}
         run: |
           python3 - <<'PY'
           import ast, hashlib, json, os, pathlib, re, urllib.request
