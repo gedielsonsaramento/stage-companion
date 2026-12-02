@@ -1,3 +1,14 @@
+## HF12 Samsung — pacote candidato gerado, publicação pendente (02/12/2026)
+- [x] HF12 candidata gerada offline a partir da HF11 instalada (SHA base `686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243`).
+- [x] SHA HF12 Python: `6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab`. Build `mobile-r8-r18-6-rp1-hf12-rc1-hf12-ota-responsive-candidate`.
+- [x] Play/Pausar unificado com estado confirmado de `/api/playback/local-status`; Parar e Início preservados. Botões visíveis pelo token pareado mesmo quando nome da pessoa não contém Playback, preservada a validação do servidor.
+- [x] Player YouTube incorporado visualmente menor, iframe com área mínima 200px, redução de scroll interno; clipe e composer compactos no mobile.
+- [x] Botão **Instalar atualização** em `⚙ Nome e vínculo → Atualizações Samsung`, autenticado por token de PC inserido pelo operador e não armazenado, com confirmação e ACK. Usa `stage-auto-update.sh --apply-now`; status e verificação também no painel.
+- [x] Sintaxe Python e 3 scripts JS, 9 testes HTTP local e integridade de ZIP passaram.
+- [x] Metadados e documentação HF12 publicados no GitHub, **não** release binária; HF11 segue instalada no Samsung.
+- [ ] Publicar asset HF12 via GitHub CLI em release `pwa-hf12-samsung-test`; só então GitHub Actions promoverá o canal OTA e o Samsung poderá atualizar automaticamente.
+- [ ] Fazer testes visuais em navegadores reais celular/PC, verificar autoplay autorizado, Play/Pausar alternável, botão admin, edição/exclusão, Harpa e Oportunidade; sem modificar plugin ou EXE antes da homologação.
+
 ## HF12 — Play/Pausar em botão único (02/12/2026)
 - [ ] Na PWA Samsung, **substituir botões Play e Pausar separados por um único botão de transporte iOS alternável**: `▶ Play` quando parado/pausado e `Ⅱ Pausar` enquanto reproduz.
 - [ ] O estado deve vir do **receptor Playback autenticado** (estado confirmado por API/evento), não apenas alternar visualmente ao clicar ou confiar no nome/identidade local; lidar com Play/Pausar vindo de outro dispositivo e falhas de ACK.
