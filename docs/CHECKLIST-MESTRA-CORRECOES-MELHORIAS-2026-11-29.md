@@ -1,3 +1,12 @@
+## Pós-HF12 — pareamento múltiplo, layout e atualizações Samsung (02/12/2026)
+- [ ] **Bug de vínculo:** ao já existir PC Playback vinculado, o código mostrado ao vincular outro dispositivo/controle remoto some rapidamente; identificar na implementação se há timer, troca de estado global, polling/status de receptor ou corrida de sincronização. Não inventar hipótese como diagnóstico confirmado. Código de pareamento com prazo explícito e relógio visível, independente por dispositivo; botão **Gerar novo código** e feedback de expiração/uso, sem reduzir autenticação.
+- [ ] **Múltiplos dispositivos:** esclarecer e implementar papéis separados: receptor(es) de reprodução versus controladores remotos, lista de dispositivos autorizados com nome/status e gerenciamento individual. Não permitir que um controlador assuma Playback ou que 2 players reproduzam sem política explícita.
+- [ ] **Layout responsive HF12:** no mobile o vídeo ocupa grande parcela da tela, controles/associações quebram em muitas linhas, opções expandidas escondem a conversa; no desktop há scrolls internos aninhados. Consolidar visual principal: barra compacta estado/controles, player visível e expansível de forma compatível com YouTube, histórico com rolagem principal e composição fixa.
+- [ ] **Widget atualizações Samsung reprovado visual/usabilidade:** tela atual exige digitar token administrativo do PC e exibe `Acesso ou consulta falhou: unauthorized`; separar do menu público `Nome e vínculo`, exibir status sem pedir token repetidamente, autorização administrativa restrita e persistência apenas via sessão segura e temporária, instalação com confirmação, progresso e erro compreensível.
+- [ ] **Segurança:** botão instalar não fica operacional para recepção/PWA pública sem credencial administrativa. Nunca colocar token do PC em JS público, localStorage, URL ou query string. Diferenciar erro de credencial e sem atualização; evitar instalação duplicada e manter backup + rollback.
+- [ ] **Retestes:** validar pareamento do segundo receptor/controlador em paralelo, código visível até confirmar/expirar, interfaces desktop e smartphone, botão admin, controle Playback, edição/exclusão, Harpa e Oportunidade.
+- **Status:** HF12 instalada com 7/8 critérios funcionais anteriores aprovados; novas falhas relatadas pelo usuário mediante capturas. Escopo prioritário Samsung/PWA; plugin e EXE não entram até a correção da PWA.
+
 ## HF12 — testes em campo: 7/8 aprovados (02/12/2026)
 - [x] Play e Pausar unificados em um botão, alternando corretamente.
 - [x] Parar e Início funcionam.
