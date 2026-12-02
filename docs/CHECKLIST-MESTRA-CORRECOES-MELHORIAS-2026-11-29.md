@@ -1,3 +1,11 @@
+## Ativação do monitor OTA Samsung confirmada (02/12/2026)
+- [x] Usuário executou `INSTALAR-ATUALIZADOR.sh` no Samsung; retorno `[OK] Termux:Boot configurado` e `[OK] Monitor iniciado; HF10 nao foi reinstalada`.
+- [x] `--status` confirmou SHA ativo HF10 `315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5`, leitura de canal HF10 e `[OK] HF10 ja instalada; nenhuma acao`.
+- [x] Daemon iniciou com consulta a cada 15 min e janela 03:00–04:59 `America/Sao_Paulo`.
+- [ ] Validar monitor vivo após 15 minutos, Termux:Boot em reinicialização real e ciclo ponta a ponta de nova release HF11 com backup e health.
+- [ ] Publicação binária HF11 ainda exige processo de release; a promoção do manifesto via GitHub Actions precisa ser confirmada em execução real.
+- [ ] Próximo escopo antes do plugin: HF11 Samsung/PWA pública (Playback compacto e botões estilo iOS, sem -10/+10, remover copiar link).
+
 ## Atualização sob demanda pelo widget do plugin — requisito (02/12/2026)
 - [ ] Adicionar ao widget de atualizações do **plugin/operador** botões **Verificar atualizações** e **Instalar agora** (além do modo de instalação automática do Samsung).
 - [ ] O widget exibe versão instalada, última versão no canal GitHub, integridade, status do download, backup, reinício e resultado (ACK de sucesso/falha), sem falso sucesso.
