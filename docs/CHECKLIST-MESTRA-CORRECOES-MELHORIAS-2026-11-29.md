@@ -1,3 +1,11 @@
+## HF9 Samsung — homologação funcional em campo (01/12/2026)
+- [x] Release de testes `pwa-hf9-samsung-test` publicada com ZIP e Python e SHA-256 verificados; instalador GitHub `updates/installers/instalar-hf9-samsung.sh` executado com `--check` e `--apply`.
+- [x] Samsung reiniciado e `/health` confirmou `mobile-r8-r18-6-rp1-hf12-rc1-hf9-candidate`; backup HF8 preservado em `$HOME/stage-hf9-backups/stage_server_0_6B-before-hf9-20261201-232641.py`.
+- [x] **Teste de campo informado pelo usuário: 6 de 6 passaram**: PWA abre pelo endereço público; Chat/Links abre e mantém mensagens; Harpa reordena hinos sem mover o painel; Playback mantém vínculo ao fechar/reabrir; cards Play/Pause/Parar visíveis somente ao receptor autorizado; exclusão individual de mensagem própria sincroniza.
+- [ ] Não extrapolar para homologação global: validação da PWA local no EXE, dois PCs simultâneos, mídia de arquivos e eventos especiais continua pendente.
+- [ ] Preservar os comportamentos aprovados como teste obrigatório de regressão em futuras versões.
+
+
 # Stage Companion — Checklist mestra de correções e melhorias
 **Atualização:** 29/11/2026  
 **Objetivo:** lista única de trabalho para plugin Spresenter, PWA pública/local, EXE Windows, servidores Android, Chat/Links, Setlist e retornos.  
