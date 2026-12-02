@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "channel": "samsung-test-auto",
+  "version": "HF12",
+  "state": "candidate_built_offline_release_not_published",
+  "base_version": "HF11",
+  "previous_sha256": "686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243",
+  "asset_name": "StageCompanion-Samsung-HF12-CANDIDATA.py",
+  "sha256": "6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab",
+  "build": "mobile-r8-r18-6-rp1-hf12-rc1-hf12-ota-responsive-candidate",
+  "changes": [
+    "unified Play/Pause with confirmed receiver status",
+    "receiver authorization not based on sender name",
+    "compact video layout and responsive composer",
+    "administrative update status and install with PC token and confirmation"
+  ],
+  "tests": {
+    "python": true,
+    "javascript": true,
+    "local_http_security": true,
+    "android_ui": false,
+    "ota_install": false
+  },
+  "release_tag": "pwa-hf12-samsung-test",
+  "notes": "Do NOT modify updates/auto/channel.json until release asset is published and verified. OTA releases can install automatically at 03:00-04:59 Brazil."
+}
