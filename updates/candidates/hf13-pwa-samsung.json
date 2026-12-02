@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "channel": "samsung-test-auto",
+  "version": "HF13",
+  "state": "candidate_built_release_not_published",
+  "base_version": "HF12",
+  "previous_sha256": "6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab",
+  "asset_name": "StageCompanion-Samsung-HF13-CANDIDATA.py",
+  "sha256": "aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40",
+  "build": "mobile-r8-r18-6-rp1-hf13-remotes-ui-candidate",
+  "release_tag": "pwa-hf13-samsung-test",
+  "scope": "Samsung/PWA only; active Playback receiver remains single; multiple remote controllers",
+  "tests": {
+    "python_ast": true,
+    "js_syntax": true,
+    "http_isolated": true,
+    "chromium_static_layout": true,
+    "android_field": false
+  },
+  "changes": [
+    "10min receiver code; dedicated 10min remote controller pairing code",
+    "multiple persistent independent remote controllers without replacing active receiver",
+    "remote-controller unpair option",
+    "read-only OTA version status; administrative installation requires PC token",
+    "mobile settings overlay and compact transport layout"
+  ],
+  "warning": "Publishing release triggers OTA promotion and permits automatic installation 03h-05h BRT; current HF12 stays active until release is published and installed."
+}
