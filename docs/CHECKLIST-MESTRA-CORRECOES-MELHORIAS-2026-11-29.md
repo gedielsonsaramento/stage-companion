@@ -52,7 +52,8 @@
 - [ ] Restaurar associação do **mesmo dispositivo autorizado** após reabrir e reconectar, com estado consistente no plugin/EXE; **não persistir privilégios apenas por nome do dispositivo** e não expor tokens inseguros no navegador.
 - [ ] Distinguir vínculo/seleção de receptor persistente de **desbloqueio de áudio/vídeo**, que pode exigir novo clique por sessão do navegador; nunca fazer autoplay ao reabrir.
 - [ ] Testes: fechar somente aba → reabrir no mesmo navegador/perfil; recarregar F5; reiniciar navegador e PC; perda e volta da rede; desativação explícita (deve realmente desvincular); múltiplas PWAs (não escolher receptor errado).
-- [ ] Confirmar Play/Pause/Retomar já aprovados **apenas no cenário PC Fernanda**, sem declarar homologação de parar, persistência ou controle PC1→PC Playback da igreja.
+- [x] **TESTE DE CAMPO PC FERNANDA:** operador confirmou que **todos os comandos disponíveis de reprodução foram testados e funcionaram**, inclusive Parar, além de Play, Pause e Retomar. Escopo: ambiente de teste PC Fernanda, com a PWA aberta e vínculo ativo. **Não** implica aprovação da persistência do vínculo nem do teste entre computadores.
+- [ ] Validar comando Parar e demais controles novamente após recuperação automática do vínculo, bem como PC1→PC Playback da igreja; não confundir teste de uma máquina com homologação multi-PC.
 
 ## P1 — Integração obrigatória: vínculo PWA Playback + comandos + novo layout
 - [ ] **Vincular PWA Playback ao PC de reprodução correto:** cadastro/identificação do dispositivo, confirmação visual no plugin e EXE, persistência após reinício e reconexão, atualização de estado online/offline. Não confundir PC Playback com servidor principal ou computador controlador.
