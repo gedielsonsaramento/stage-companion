@@ -1,3 +1,10 @@
+## HF12 — release e canal OTA confirmados (02/12/2026)
+- [x] Usuário publicou release `pwa-hf12-samsung-test` com asset `StageCompanion-Samsung-HF12-CANDIDATA.py` e SHA256 `6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab`.
+- [x] Consulta direta ao GitHub confirmou `updates/auto/channel.json` promovido automaticamente para `HF12`, com `previous_sha256=686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243` (HF11).
+- [ ] Confirmar aplicação no Samsung por `--status` e `/health`: publicação e promoção não comprovam instalação.
+- [ ] Testar HF12 em celular e PC (Play/Pausar único, player responsivo, controles, atualização pelo painel administrativo, autorização, regressões).
+- [ ] Verificar janela OTA autônoma 03h–05h ou executar `--apply-now` explicitamente em manutenção; plugin/EXE seguem inalterados.
+
 ## HF12 Samsung — pacote candidato gerado, publicação pendente (02/12/2026)
 - [x] HF12 candidata gerada offline a partir da HF11 instalada (SHA base `686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243`).
 - [x] SHA HF12 Python: `6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab`. Build `mobile-r8-r18-6-rp1-hf12-rc1-hf12-ota-responsive-candidate`.
