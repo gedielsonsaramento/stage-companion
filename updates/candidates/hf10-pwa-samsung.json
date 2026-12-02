@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "product": "stage-companion",
+  "channel": "pwa-hf10-test",
+  "status": "awaiting_release_asset",
+  "release_tag": "pwa-hf10-samsung-test",
+  "version": "HF10-CANDIDATE",
+  "asset_url": "https://github.com/gedielsonsaramento/stage-companion/releases/download/pwa-hf10-samsung-test/StageCompanion-Samsung-HF10-CANDIDATA.py",
+  "asset_sha256": "315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5",
+  "base_sha256": "5db40998824520443e915b065903db232e0a4ca32766997af15e15d20d4f8d74",
+  "changes": [
+    "compact editor text and youtube link in one field",
+    "name-only association list",
+    "settings separated from editing",
+    "device-authenticated edit and delete of own messages"
+  ],
+  "tests": [
+    "python syntax",
+    "embedded JS node syntax",
+    "16 owner/edit/delete mock assertions"
+  ],
+  "installed": false
+}
