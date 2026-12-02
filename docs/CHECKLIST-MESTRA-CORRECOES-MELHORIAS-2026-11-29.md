@@ -1,3 +1,11 @@
+## Atualização sob demanda pelo widget do plugin — requisito (02/12/2026)
+- [ ] Adicionar ao widget de atualizações do **plugin/operador** botões **Verificar atualizações** e **Instalar agora** (além do modo de instalação automática do Samsung).
+- [ ] O widget exibe versão instalada, última versão no canal GitHub, integridade, status do download, backup, reinício e resultado (ACK de sucesso/falha), sem falso sucesso.
+- [ ] Instalação manual com confirmação explícita e aviso de interrupção; instalação automática respeita janela 03h–05h Brasil.
+- [ ] Implementar comando autenticado servidor→atualizador por ponte administrativa restrita ao plugin/EXE; **não** autorizar operações apenas com sessão QR/PWA pública ou nome Playback. Proteger contra CSRF, repetição e múltiplos cliques.
+- [ ] Reutilizar SHA-256, backup/rollback, lock do instalador e checagem /health no Termux; evitar alterações nos controles de louvor, Harpa e Playback.
+- [ ] Testar primeiro em candidata sem modificar HF10 homologada. Ação de botão ainda não conectada ao servidor; não declarar instalado.
+
 ## Atualizacao automatica Samsung — infraestrutura no GitHub (02/12/2026)
 - [x] Publicados `updates/auto/channel.json` (HF10 homologada), `updates/auto/stage-auto-update.sh`, `updates/auto/INSTALAR-ATUALIZADOR.sh` e `.github/workflows/promote-samsung-release.yml`.
 - [x] Documentado processo e limitações em `docs/ATUALIZACAO-AUTOMATICA-SAMSUNG.md`.
