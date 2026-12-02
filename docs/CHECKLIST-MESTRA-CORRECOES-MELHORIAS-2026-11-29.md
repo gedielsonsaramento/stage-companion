@@ -1,3 +1,14 @@
+## HF13 — instalada no Samsung; testes em campo pendentes (02/12/2026)
+- [x] Operador realizou `--check`, que detectou HF13 sobre HF12 de SHA `6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab`.
+- [x] Aplicou `--apply-now` às 20:48, download e backup em `$HOME/stage-auto-update/backups/server_before_HF13-20261202-204850.py`.
+- [x] Atualizador retornou às 20:48:57 `[OK] HF13 instalada automaticamente e health confirmado`.
+- [x] `/health` confirmou `"ok":true` e `"build":"mobile-r8-r18-6-rp1-hf13-remotes-ui-candidate"`. Este teste confirma deploy/restart/health, **não** a homologação funcional.
+- [ ] Testar dois controles remotos simultâneos, sem derrubar o receptor único Playback.
+- [ ] Testar tempo de exibição do código de pareamento, controle Play/Pausar, Parar e Início, revogação individual e retomada após reconexão.
+- [ ] Testar responsividade, rolagem e painéis de configuração no celular e computador.
+- [ ] Testar consulta de atualizações Samsung sem token, instalação apenas com autenticação administrativa e feedback.
+- [ ] Regressão de Chat/Links, Harpa, Oportunidade e autorizações; plugin e EXE seguem sem alterações.
+
 ## HF13 — release e canal OTA promovidos (02/12/2026)
 - [x] Usuário executou publicador corrigido e publicou release `pwa-hf13-samsung-test` com assets ZIP e `StageCompanion-Samsung-HF13-CANDIDATA.py` (SHA256 `aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40`).
 - [x] Consulta direta GitHub confirmou `updates/auto/channel.json` já promovido para `HF13`, com `previous_sha256=6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab` (HF12).
