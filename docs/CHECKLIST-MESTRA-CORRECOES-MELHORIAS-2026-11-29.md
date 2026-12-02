@@ -1,3 +1,10 @@
+## HF10 Samsung — homologação funcional em campo (02/12/2026)
+- [x] HF10 instalada no Samsung; `/health` confirmou `mobile-r8-r18-6-rp1-hf12-rc1-hf10-edit-compact-candidate`; backup HF9 preservado em `$HOME/stage-hf10-backups/stage_server_0_6B-before-hf10-20261202-001123.py`.
+- [x] Usuário confirmou **7 de 7 testes funcionais aprovados, sem falhas relatadas**: (1) editar mensagem própria; (2) salvar edição com sincronização; (3) excluir mensagem própria; (4) restringir edição e exclusão por autoria; (5) vínculo simplificado apenas por nome; (6) configurações organizadas na engrenagem; (7) preservar funções da HF9.
+- [x] Considerar a HF10 **referência funcional homologada para a PWA pública** nas áreas avaliadas; não regredir permissões de autoria, vinculação, Harpa ou controles Playback.
+- [ ] **Ainda não homologado globalmente**: PWA local do EXE, plugin nos dois PCs em simultâneo, mídia/anexos e demais funcionalidades fora dos sete testes.
+- [ ] Antes da próxima atualização, comparar com release experimental `pwa-hf10-samsung-test` e manter rollback para HF9 e backup da HF10.
+
 ## HF10 Samsung — instalada, aguardando testes funcionais (02/12/2026)
 - [x] Release experimental `pwa-hf10-samsung-test` publicada com ZIP e Python, SHA-256 Python `315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5`.
 - [x] Instalador via GitHub `--check` reconheceu HF9, validou hash e sintaxe; `--apply` instalou HF10 e reiniciou normalmente.
