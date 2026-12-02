@@ -1,3 +1,14 @@
+## HF11 — testes em campo: 6/8 aprovados (02/12/2026)
+- [x] Removidos os controles Copiar link, -10s e +10s.
+- [x] Comando Início retorna o Playback para 0:00.
+- [x] Reprodução de áudio e vídeo permanece funcional.
+- [x] Desativar receptor encontrado dentro de Nome e vínculo.
+- [x] Mensagens, edição, exclusão e compartilhamento funcionam.
+- [x] Harpa e Oportunidade de Louvor funcionam normalmente.
+- [ ] Validar visualmente se painel Playback ficou compacto e liberou espaço para Chat/Links.
+- [ ] Validar acabamento e estados visuais iOS de Play, Pausar, Parar e Início.
+- **Resultado:** 6/8 aprovados (75%); HF11 ainda não homologada completamente. Manter HF10 como referência e rollback; plugin/EXE não entram nesta etapa.
+
 ## HF11 Samsung instalada e health validado (02/12/2026)
 - [x] Usuário executou `bash "$HOME/stage-auto-update/stage-auto-update.sh" --apply-now`; monitor baixou release HF11 do GitHub, verificou hash, criou backup `$HOME/stage-auto-update/backups/server_before_HF11-20261202-005503.py`, reiniciou e confirmou health às 00:55:09 (saída do Termux).
 - [x] `GET http://127.0.0.1:8080/health` retornou `"ok": true` e build `mobile-r8-r18-6-rp1-hf12-rc1-hf11-ios-playback-candidate`.
