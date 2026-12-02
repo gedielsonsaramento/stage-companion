@@ -1,3 +1,11 @@
+## HF11 Samsung instalada e health validado (02/12/2026)
+- [x] Usuário executou `bash "$HOME/stage-auto-update/stage-auto-update.sh" --apply-now`; monitor baixou release HF11 do GitHub, verificou hash, criou backup `$HOME/stage-auto-update/backups/server_before_HF11-20261202-005503.py`, reiniciou e confirmou health às 00:55:09 (saída do Termux).
+- [x] `GET http://127.0.0.1:8080/health` retornou `"ok": true` e build `mobile-r8-r18-6-rp1-hf12-rc1-hf11-ios-playback-candidate`.
+- [x] Fluxo GitHub release → promoção do manifesto → detecção pelo monitor → instalação `--apply-now` → backup → reinício → health validado.
+- [ ] Execução realmente autônoma em janela noturna ainda não testada: nesta validação houve comando manual `--apply-now`.
+- [ ] Homologação visual e funcional HF11 PWA (iOS buttons, Play/Pause/Stop/Inicio, remover Copiar link/-10/+10, edição, chat/links, anexos, Harpa e lista) ainda pendente.
+- [ ] Manter HF10 como rollback disponível; não atualizar plugin/EXE antes de homologação Samsung.
+
 ## HF11 — publicação e promoção OTA confirmadas (02/12/2026)
 - [x] Release `pwa-hf11-samsung-test` publicada; asset `StageCompanion-Samsung-HF11-CANDIDATA.py` registrado com SHA256 `686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243`.
 - [x] GitHub Actions promoveu `updates/auto/channel.json` para `version: HF11`, `previous_sha256: 315e562a3452ca9c0be6c03464ba5516b9d304ce8892b76ce79d7557d4b381b5`, `build: mobile-r8-r18-6-rp1-hf12-rc1-hf11-ios-playback-candidate`.
