@@ -99,6 +99,14 @@
 - [ ] Mostrar envio, recebimento, sincronização, conexão, download, erro/retry e atualização por feedback discreto.
 - [ ] Manter opção de enviar sem associação; edição posterior e reatribuição sem perda de vínculo.
 
+## P1 — BUG PWA Harpa Cristã: painel desliza durante reordenação (01/12/2026)
+- [ ] **RELATO DE CAMPO:** após preencher a lista de hinos da Harpa na PWA, arrastar um hino para reordenar causa o deslocamento vertical indesejado do painel deslizante (sobe/desce), dificultando a operação.
+- [ ] **Contrato de interação:** manter o painel fixo/aberto enquanto o usuário rola ou arrasta itens da lista; o gesto de arrastar um hino deve pertencer exclusivamente ao reordenador interno.
+- [ ] **Fechamento intencional:** fechar apenas pelo botão explícito ou gesto de puxar para baixo **na alça superior** (não a partir do conteúdo/lista); durante drag de hino, desabilitar drag-to-dismiss da caixa.
+- [ ] Revisar interceptação de eventos `pointer/touch`, `touch-action`, `overscroll-behavior` e disputa entre drag da lista e swipe-to-close em desktop e celular; proteger lista longa com rolagem interna.
+- [ ] Confirmar persistência da nova ordem na PWA, plugin, retorno e ordem física da Setlist; preservar grupo único por pessoa e evitar duplicações/regressões.
+- [ ] Validar gesto de reordenar, rolagem, fechamento por alça e botão X com 2, 10 e 30 hinos em smartphone e desktop.
+
 ## P2 — Oportunidade, Harpa, Setlist e retornos
 - [x] **Referência funcional de campo 0.4.37 HF5-RC4-UI4-HF3:** múltiplos hinos da mesma pessoa em **uma pasta** e ordem física da Setlist seguindo reordenação; **preservar com regressão**.
 - [x] Reordenação da Harpa e pisca vermelho configurável foram aprovados nos cenários documentados; não reescrever sem motivo.
