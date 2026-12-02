@@ -1,3 +1,11 @@
+## HF12 Samsung — instalação e health confirmados (02/12/2026)
+- [x] Operador executou `--check`: HF12 detectada com base ativa HF11 (SHA `686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243`).
+- [x] Operador executou `--apply-now` em 02/12/2026 às 06:42; download e instalação concluídos, backup HF11 `$HOME/stage-auto-update/backups/server_before_HF12-20261202-064233.py`.
+- [x] Termux reportou `[OK] HF12 instalada automaticamente e health confirmado` às 06:42:40. `/health` retornou `ok:true`, build `mobile-r8-r18-6-rp1-hf12-rc1-hf12-ota-responsive-candidate`.
+- [ ] **Homologação funcional/visual pendente:** Play/Pausar único e estado real, responsividade do player, autorização, card YouTube, edição/exclusão, Harpa, Oportunidade.
+- [ ] **Botão Instalar atualização:** verificar visibilidade no painel, autenticação de PC, confirmação, feedback, bloqueio para PWA pública e ação em próxima release. Não declarar testado em campo.
+- [ ] Instalação sem intervenção na janela programada ainda não foi demonstrada; nesta revisão houve `--apply-now`. Plugin/EXE não alterados.
+
 ## HF12 — release e canal OTA confirmados (02/12/2026)
 - [x] Usuário publicou release `pwa-hf12-samsung-test` com asset `StageCompanion-Samsung-HF12-CANDIDATA.py` e SHA256 `6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab`.
 - [x] Consulta direta ao GitHub confirmou `updates/auto/channel.json` promovido automaticamente para `HF12`, com `previous_sha256=686d5079bf3267f662c0c80f889a0dd9dceb6b9e8c822ec2c174ffa31c657243` (HF11).
