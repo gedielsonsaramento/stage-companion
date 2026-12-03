@@ -1,3 +1,12 @@
+## HF14 — início integrado, candidatas sem publicação OTA (02/12/2026)
+- [x] Inspecionada base real HF13 Samsung e snapshot plugin 0.4.50 do pacote `StageCompanion-CODIGO-PC-20261201-224651.zip`.
+- [x] Identificado bug de plugin: `playbackPoll` executava `hidePairCode()` sempre que `j.online`, ocultando código para novo vínculo enquanto receptor anterior está online; prazo de UI era 180 s contra 600 s da HF13.
+- [x] Gerado **plugin candidato 0.4.51** (somente `team-chat.js`, texto auxiliar do botão, `manifest.json`): preserva código enquanto válido, expiração derivada de `j.expires_seconds`. Sem mudanças em `dist/code.js`. ZIP e sintaxe JS validados.
+- [x] Gerada **PWA HF14 candidata parcial** a partir da HF13: imagens com miniatura compacta e visualizador por toque; vídeos em modal com play voluntário e pausa ao fechar; HEIC/HEIF mostram aviso de conversão necessária e download original. Sem codec de conversão ainda. Python/JS/ZIP validados.
+- [x] Documentação e metadados `docs/HF14-INTEGRACAO-PAREAMENTO-MIDIA-RASCUNHO.md` e `updates/candidates/hf14-integration-draft.json` publicados. Nenhum release binário/manifesto OTA atualizado, Samsung **permanece HF13**.
+- [ ] Fase seguinte: migrar reprodução e pareamento do topo para visualizador/receptor dedicado preservando regras YouTube/áudio/autorizações; integrar múltiplos controles remotos com plugin; disponibilizar preview HEIC com processamento seguro (provavelmente PC); corrigir configurações responsivas.
+- [ ] Validar com código atual do plugin realmente instalado; snapshot local 0.4.50 pode não corresponder à instalação atual. Não instalar pacote plugin sem compatibilidade e testes em ambos PCs.
+
 ## Próxima revisão — mídia compacta e Playback fora do topo (02/12/2026)
 - [ ] Remover da parte superior do **Chat/Links** os painéis `PC Playback · Vídeo ativo`, iframe YouTube permanente e `Parear este computador com o operador`; transferir pareamento, gestão de receptores/controladores e revogação para tela dedicada `Configurações → Dispositivos e Playback`.
 - [ ] Preservar áudio/vídeo do receptor, comandos e autorização; oferecer visualizador de vídeo próprio, que mantenha requisitos de visibilidade/interação do YouTube IFrame API. Não fazer player simplesmente invisível enquanto reproduz; testar também YouTube em navegador do PC.
