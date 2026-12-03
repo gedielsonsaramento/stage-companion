@@ -1,3 +1,10 @@
+## Plugin 0.4.53 — corrigido ZIP na release e manifesto (03/12/2026)
+- [x] PowerShell `gh release upload` retornou `Successfully uploaded 1 asset`; erro seguinte de `jq` ocorreu apenas ao tentar exibir dados da release, não durante upload.
+- [x] ZIP corrigido disponível localmente com `manifest.json` e `dist/` na raiz; tamanho **118479 bytes** e SHA256 **117875523c7c5b67950e40c4a413bf64b4f6641d3ee3b743acbcc82df42eea7e**, verificados localmente.
+- [x] Manifesto `updates/plugin-test.json` atualizado para asset `StageCompanion-Plugin-0.4.53-HF14-IMPORTACAO-CORRIGIDA.zip`, SHA e bytes; commit `f105b4bab584befa308d93ada65f8df9487d79c3`.
+- [ ] Testar no plugin 0.4.52 o botão `Verificar GitHub` seguido de `Baixar ZIP verificado`; conferir importação manual no Spresenter e reiniciar plugin. O digest remoto do asset ainda não foi consultado independentemente; upload informado pelo comando.
+- [ ] Corrigir futuramente a expressão PowerShell `--jq` usando argumentos seguros/JSON integral; não repetir upload do mesmo asset sem necessidade.
+
 ## Plugin 0.4.52 → 0.4.53: erro ZIP incompleto (03/12/2026)
 - [x] Captura mostra consulta GitHub correta (instalado 0.4.52, disponível 0.4.53), porém downloader legado do **plugin 0.4.52 via EXE** falha com `ZIP incompleto: manifest.json, dist/code.js ou dist/ui/index.html ausente`.
 - [x] Inspeção da release local 0.4.53 revelou estrutura com prefixo `plugin/`: `plugin/manifest.json`, `plugin/dist/code.js`, `plugin/dist/ui/index.html`. O validador legado exige esses caminhos **na raiz**, explicando o erro.
