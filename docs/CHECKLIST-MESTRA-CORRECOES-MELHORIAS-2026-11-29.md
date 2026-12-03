@@ -1,3 +1,14 @@
+## Próxima revisão — mídia compacta e Playback fora do topo (02/12/2026)
+- [ ] Remover da parte superior do **Chat/Links** os painéis `PC Playback · Vídeo ativo`, iframe YouTube permanente e `Parear este computador com o operador`; transferir pareamento, gestão de receptores/controladores e revogação para tela dedicada `Configurações → Dispositivos e Playback`.
+- [ ] Preservar áudio/vídeo do receptor, comandos e autorização; oferecer visualizador de vídeo próprio, que mantenha requisitos de visibilidade/interação do YouTube IFrame API. Não fazer player simplesmente invisível enquanto reproduz; testar também YouTube em navegador do PC.
+- [ ] Card de **imagem** compacto: miniatura proporcional, carregamento sob demanda, visualizador com zoom, download e compartilhar. Não duplicar caixas e botões na mensagem.
+- [ ] Card de **vídeo** compacto: capa gerada, duração quando disponível, abrir reprodução em visualizador próprio; manter mídia vinculada à pessoa/hino e não obrigar autoplay.
+- [ ] Suporte a prévia: JPEG/JPG, PNG, WebP, GIF diretamente; AVIF quando suportado; HEIC/HEIF (e MOV quando possível) por transcodificação segura de cópia, preservando bytes originais. Testar HEIC 2.6 MB visto na captura de 02/12: atualmente exibe `Formato de imagem não suportado. Use Baixar arquivo.`
+- [ ] Segurança e desempenho: validar MIME efetivo e tamanho, não executar conteúdo ativo (SVG/HTML) como imagem, sanitizar metadados e nome do arquivo, thumbnails cacheáveis com expiração/controle de acesso, limites de CPU/RAM do Samsung Android 5.1.1/Termux legacy; se transcodificação pesada, preferir EXE/plugin como processador e Samsung apenas servir miniatura.
+- [ ] Consolidar o Chat/Links em histórico predominante com composer fixo; eliminar scroll aninhado e opções ocupando toda a tela; modal separado para mídia/configuração e painel de atualizações Samsung.
+- [ ] Implementar coordenadamente com **plugin Spresenter**, não apenas no Samsung, preservando mensagens, Play/Pausar, Harpa, Oportunidade e sincronização entre dois PCs.
+- **Status:** solicitadas e catalogadas; não implementadas nem homologadas em HF13.
+
 ## Próxima revisão — integração plugin + Samsung após HF13 (02/12/2026)
 - [ ] **Mudar escopo:** integrar atualização coordenada do **plugin Spresenter** + Samsung/PWA (antes postergado), sem alterar o EXE local até validação de compatibilidade; manter HF13 instalada como ponto de rollback.
 - [ ] Evidência desktop HF13: cabeçalho `PC Playback · Pareamento necessário` e `Receptor autorizado` simultâneos, com input de código de seis dígitos; rastrear divergência entre estado local/token do receptor e vínculo no plugin/servidor. Não presumir que o navegador segue autenticado apenas pela mensagem visual.
