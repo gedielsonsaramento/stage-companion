@@ -1,3 +1,13 @@
+## Próxima revisão — integração plugin + Samsung após HF13 (02/12/2026)
+- [ ] **Mudar escopo:** integrar atualização coordenada do **plugin Spresenter** + Samsung/PWA (antes postergado), sem alterar o EXE local até validação de compatibilidade; manter HF13 instalada como ponto de rollback.
+- [ ] Evidência desktop HF13: cabeçalho `PC Playback · Pareamento necessário` e `Receptor autorizado` simultâneos, com input de código de seis dígitos; rastrear divergência entre estado local/token do receptor e vínculo no plugin/servidor. Não presumir que o navegador segue autenticado apenas pela mensagem visual.
+- [ ] Evidência mobile HF13: painel de opções sobreposto ainda obstrui histórico e compositor; substituir menu grande por tela curta/modal própria para gerenciar dispositivos e atualizações. Reduzir densidade, scroll interno e proporções em smartphone.
+- [ ] Anexo `.heic` não é visualizado no navegador; avaliar prévia/conversão segura e opcional, mantendo download do original.
+- [ ] Terceira imagem: painel oficial Spresenter `/pt/dashboard/api` mostra `Authorization: Bearer sp_live_...`, `X-Spresenter-Device`, `GET /api/v1` para descoberta de rotas; sem device, possibilidade de `207` agregado por máquina. Investigar viabilidade real e permissões com API nativa antes de usar; **não compartilhar nem incorporar chaves reais, não confundir com token administrativo Samsung ou token Playback**.
+- [ ] Plugin passa a ser responsável por pareamento estável: receptor x controle remoto, emissão/expiração/cancelamento de códigos, autorização por dispositivo, listagem e revogação individuais, seleção de destino, ACK de comando e reconciliação de vínculo na PWA. Avaliar sincronização PC1/PC2 e compatibilidade com versões HF13.
+- [ ] Teste: PC receptor + dois celulares remotos sem reset de estado; verificar transição de links, reinício e conexões; interfaces PC/celular. Não assumir múltiplos receptores simultâneos, pois HF13 backend tem receptor único.
+- [ ] Na revisão conjunta, validar API Spresenter via documentação/autorização real antes de integrar e não tocar nos fluxos já estáveis de Setlist, Oportunidade, Harpa e visitantes.
+
 ## HF13 — instalada no Samsung; testes em campo pendentes (02/12/2026)
 - [x] Operador realizou `--check`, que detectou HF13 sobre HF12 de SHA `6b91034916dd7e62f3372ee077f14183b35108968030c3061118bb15b5a477ab`.
 - [x] Aplicou `--apply-now` às 20:48, download e backup em `$HOME/stage-auto-update/backups/server_before_HF13-20261202-204850.py`.
