@@ -1,0 +1,20 @@
+{
+  "version": "HF14",
+  "status": "draft_no_ota_release",
+  "base_samsung": "HF13",
+  "candidate_samsung_build": "mobile-r8-r18-6-rp1-hf14-media-preview-candidate",
+  "candidate_samsung_sha256": "a5fa72c4a752da72fe4b290b2aab924c82a0b401b3d24c2de8ac411af8274f20",
+  "plugin_candidate": "0.4.51",
+  "plugin_zip_sha256": "ed1b3664fc73c20ddff5738733178e3697f7eb9bed2039edbe8ab20ec1bfdb6d",
+  "implemented": [
+    "plugin pairing visible until timeout",
+    "PWA compact previews lightbox"
+  ],
+  "pending": [
+    "remove embedded playback top with safe dedicated receiver mode",
+    "HEIC conversion pipeline on PC",
+    "field tests",
+    "release"
+  ],
+  "ota_channel_change": false
+}
