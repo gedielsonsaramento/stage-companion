@@ -1,3 +1,10 @@
+## HF15 — PC Playback: desbloqueio recorrente e vídeo indevido (03/12/2026)
+- [ ] **Falha reproduzida pelo operador após HF14 Samsung:** ao abrir/atualizar a PWA do receptor Playback, o navegador solicita novamente `Ativar áudio e vídeo`. Investigar rotina de boot, recriação do player, autoplay policy/gesture, state hydration e persistência de status na sessão; não prometer bypass de políticas de autoplay. Meta: desbloqueio no máximo uma vez por contexto permitido e aviso discreto somente se realmente bloqueado.
+- [ ] **Vídeo ainda aparece no receptor:** mover player/área de vídeo para visualização dedicada e remover bloco de vídeo do Chat/Links. Para arquivos próprios/autorizados de áudio, usar `<audio>` nativo sem painel visual; para links do YouTube, manter player visual conforme requisitos da API/termos, sem ocultá-lo ou extrair trilha de áudio.
+- [ ] Preservar pareamento independente, sincronização PC receptor ↔ controles remotos móveis e plugin 0.4.56; Play/Pausar único, Parar e Início; validar após refresh, troca de rota, navegador reiniciado e sem mídia ativa. Garantir feedback quando autoplay exige clique.
+- [ ] Testar Chrome e Edge, desbloqueio após reload, permissão de áudio, vídeo carregado apenas sob demanda, controles remotos pós-reconexão, áudio mp3/m4a e YouTube visível no player dedicado.
+- **Status:** bugs reportados em campo na HF14; nova correção ainda não implementada. Não alterar canal OTA até testes.
+
 ## Homologação em campo HF14 mídia — 7/8 testes (03/12/2026)
 - [x] Miniaturas JPG/PNG compactas na PWA.
 - [x] Fotos verticais sem cortes.
