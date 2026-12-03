@@ -1,3 +1,14 @@
+## HF14 plugin — comandos no card e aba Controles Remotos (03/12/2026)
+- [ ] No plugin, colocar **▶ Play / ⏸ Pausar em botão único com status confirmado do receptor**, **■ Parar** e **↤ Início** em cada card YouTube/Playback; preservar autorização, ACK, falhas e controle de card de faixa ativa. Evitar mostrar Pausar em card de música diferente.
+- [ ] Retirar `Copiar link` dos cards; manter `Abrir`, `Editar` e `Compartilhar` (compartilhamento nativo ou cópia como fallback).
+- [ ] Criar aba **Controles Remotos**, ao lado de `Chat / Links`, compatível com ordenação/persistência das abas personalizadas do plugin, com seções distintas **Receptor Playback (PC)** e **Controles remotos (celulares)**.
+- [ ] Mover a geração/exibição dos códigos de pareamento e barra de status do receptor **para a nova aba**; remover da área superior Chat/Links, preservando comandos necessários apenas nos cards.
+- [ ] Gerar código de receptor e código de controlador via endpoints distintos do Samsung HF13 (validade real 600s, relógio, copiar, renovar, expiração e feedback); código do segundo celular não pode substituir receptor ativo.
+- [ ] Lista de dispositivos conectados com identificação do papel, estado de conexão, última atividade e **desvincular controle individualmente** mediante confirmação.
+- [ ] Não divulgar código/token administrativo nem chave externa Spresenter na PWA; a geração/gestão é tarefa do operador autenticado.
+- [ ] Testar primeiro no plugin candidato, depois instalar **manualmente nos dois PCs**; Samsung via GitHub/OTA separadamente. Não alterar Setlist, Harpa, Oportunidade ou visitantes; manter HF13 até validação integrada.
+- [ ] Captura do plugin revela atualmente `PC Playback - pausado`, botões `Vincular`, Play, Pausar, menu de opções e -10/+10/Início no topo, além de card com `Copiar link`, `Abrir`, `Editar`, `Play`. Nova UI deve retirar duplicidade.
+
 ## HF14 — plugin exibe versão instalada e publicação GitHub (03/12/2026)
 - [x] Localizado no plugin `dist/ui/index.html` o texto desatualizado `v0.4.49`, apesar de o pacote de pareamento já ser `0.4.51`; localizado `stage-updates-hf4.js`, que dependia de EXE para verificar release.
 - [x] Gerado plugin **0.4.52 HF14 candidato**: mostra `v0.4.52` no cabeçalho e painel `Personalização → Versão e atualizações`, com versão instalada, versão anunciada por `updates/plugin-test.json`, badge de estado e canal TESTES. Consulta direta ao manifesto read-only, sem token.
