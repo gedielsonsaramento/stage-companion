@@ -1,3 +1,10 @@
+## Plugin 0.4.54 — botão Instalar atualização assistido (03/12/2026)
+- [x] Gerado candidato **plugin 0.4.54** com botão `Instalar atualização` no painel de Personalização → Versão e atualizações. O botão abre assistente para selecionar o ZIP do GitHub, compara tamanho e SHA-256 com `updates/plugin-test.json` e orienta importação pelo gerenciador nativo do Spresenter. Informa explicitamente que **não houve instalação automática nem confirmação** antes de reabrir a interface.
+- [x] ZIP na raiz com `manifest.json` e `dist/`, testado com ZIP CRC e `node --check`; SHA256 `cc45d511b7ae0603a220d8f21a14a761394bdabfbd7892ea5b79a1fbf9b36428`; 120835 bytes.
+- [ ] Testar no WebView real do Spresenter se `crypto.subtle` e `File.arrayBuffer()` funcionam. Se não, habilitar validação por ponte verificada no PC com confirmação, sem indicar falso sucesso.
+- [ ] **Instalação de plugin em um clique real não demonstrada:** não se deve alterar a pasta do plugin em execução ou anunciar sucesso sem API oficial de importação/atualização. Investigar capacidade nativa e preparar fallback assistido.
+- [ ] Candidato 0.4.54 **não publicado no GitHub nem instalado**; manifesto continua anunciando 0.4.53. Testar localmente primeiro. Não confundir com HF14 integrada ainda pendente (controles remotos, cards, download mídia).
+
 ## Plugin 0.4.53 — corrigido ZIP na release e manifesto (03/12/2026)
 - [x] PowerShell `gh release upload` retornou `Successfully uploaded 1 asset`; erro seguinte de `jq` ocorreu apenas ao tentar exibir dados da release, não durante upload.
 - [x] ZIP corrigido disponível localmente com `manifest.json` e `dist/` na raiz; tamanho **118479 bytes** e SHA256 **117875523c7c5b67950e40c4a413bf64b4f6641d3ee3b743acbcc82df42eea7e**, verificados localmente.
