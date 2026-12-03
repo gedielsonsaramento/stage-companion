@@ -1,3 +1,10 @@
+## Bug pendente — download de fotos pelo plugin Spresenter (03/12/2026)
+- [ ] **Falha confirmada em campo pelo operador:** ao tentar baixar fotos/anexos de imagem recebidos no **Chat/Links do plugin Spresenter**, o download não é concluído. Registrado novamente após testes do plugin 0.4.56/HF14; não confundir com problema separado de prévia HEIC/HEIF na PWA.
+- [ ] Inspecionar os botões de download e a ação `Tentar novamente`, URLs retornadas pelo Samsung, autenticação/sessão, ponte de rede/EXE, salvamento no PC, nome e MIME de arquivos. Investigar por que o card indica `Salvo no PC` e simultaneamente `Indisponível no PC network`.
+- [ ] Exibir feedback de sucesso/falha real, HTTP status e logs sem expor tokens; adicionar teste com JPG/PNG e HEIC, preservando download do original independentemente da possibilidade de prévia.
+- [ ] Incluir correção na **próxima candidata integrada do plugin**; instalação manual de ZIP. Evitar alterar funções homologadas: pareamento, controles remotos, Playback, Harpa, Oportunidade e Setlist.
+- **Status:** bug catalogado; causa-raiz ainda não identificada e correção ainda não implementada.
+
 ## Plugin 0.4.56 — pareamento e comandos aprovados em campo (03/12/2026)
 - [x] Captura do plugin mostra aba `CONTROLES REMOTOS` com geração de código de receptor e de código independente para controle remoto, ambos exibidos com prazo de 10 minutos.
 - [x] Usuário confirmou em campo que os comandos **funcionam no PC Playback e no controle remoto** com o plugin candidato 0.4.56, usando Samsung HF13.
