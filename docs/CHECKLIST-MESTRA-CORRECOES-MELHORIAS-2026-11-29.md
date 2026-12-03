@@ -1,3 +1,12 @@
+## HF14 — desempenho: PC Playback carregando YouTube ao abrir PWA (02/12/2026)
+- [ ] Relato: abrir a PWA no PC receptor Playback é lento porque a página ainda inicializa iframe/vídeo completo do YouTube, embora a operação da igreja exija sobretudo áudio.
+- [ ] Separar **Chat/Links** (apenas mensagens, cartões leves e metadados/thumbnail) de **Tela do receptor**; não inicializar iframe/API YouTube durante o carregamento geral da PWA; criar o player sob demanda após pareamento confirmado e comando explícito de reprodução.
+- [ ] Preservar o comportamento quando música está tocando: navegação/fechamento da aba não deve interromper inadvertidamente o áudio; implementar ciclo de vida e tela dedicada testados em dois PCs.
+- [ ] YouTube IFrame API **não fornece modo somente áudio**. Não esconder/cortar player nem extrair stream de áudio de terceiros; manter incorporação visível conforme requisitos (viewport mínimo 200×200 e controles acessíveis), verificar políticas atuais.
+- [ ] Para verdadeiro modo somente áudio, oferecer **fonte de áudio separada e autorizada** (MP3/M4A/OGG etc. disponibilizada legitimamente pelo operador), reproduzida via HTMLAudioElement com controle remoto, sem dependência de vídeo. YouTube permanece modo vídeo incorporado quando usado.
+- [ ] Medir no PC: tempo de primeira renderização Chat/Links, network requests YouTube antes do Play, memória e CPU, tempo de início áudio após comando, estabilidade de Play/Pausar/Parar/Início e sincronismo com remotos.
+- [ ] Integração plugin + Samsung: plugin ZIP manual, servidor pelo GitHub OTA; HF13 permanece instalada, HF14 parcial não foi publicada.
+
 ## HF14 — captura mobile: gerador remoto ausente, modal cobre identidade, HEIC e download plugin (02/12/2026)
 - [ ] **Plugin 0.4.51:** candidata anterior corrige somente o sumiço do código **do receptor**, não implementa gerador específico de código **de controle remoto** no plugin. Implementar em `Playback → Dispositivos` via API HF13, com autenticação do operador, validade 600s, lista/expiração/revogação de dispositivos e garantia de que controladores não substituem receptor.
 - [ ] **Captura PWA Android HF13:** opções `Nome e vínculo` cobrem o editor de identificação e o histórico; mudar para tela/modal próprio com navegação clara, garantindo que `Alterar identificação` feche as opções e dê foco ao editor, inclusive teclado Android.
