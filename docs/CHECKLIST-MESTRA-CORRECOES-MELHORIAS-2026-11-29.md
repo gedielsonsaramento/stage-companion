@@ -1,3 +1,12 @@
+## Plugin 0.4.56 — pareamento e comandos aprovados em campo (03/12/2026)
+- [x] Captura do plugin mostra aba `CONTROLES REMOTOS` com geração de código de receptor e de código independente para controle remoto, ambos exibidos com prazo de 10 minutos.
+- [x] Usuário confirmou em campo que os comandos **funcionam no PC Playback e no controle remoto** com o plugin candidato 0.4.56, usando Samsung HF13.
+- [x] Integração básica da operação de gerar código de controle remoto via ponte local funcionou em campo, superando a pendência levantada na criação da candidata.
+- [ ] Confirmar explicitamente o uso de **dois controles remotos simultâneos**, sem perder o vínculo do receptor, e persistência após reiniciar PC/Samsung.
+- [ ] Validar comandos Play/Pausar, Parar e Início **em cada card** e estados sincronizados após ações remotas; o relato confirma controles gerais, mas não detalha cada cenário.
+- [ ] Corrigir download de anexos no plugin e suportar miniaturas HEIC/HEIF; terminar layout limpo do Chat/Links e configuração em painel separado.
+- [ ] 0.4.56 ainda é **candidata de testes**, sem publicação da release final e sem homologação completa; Samsung permanece HF13.
+
 ## Plugin 0.4.56 — primeira integração de controles remotos e cards (03/12/2026)
 - [x] Gerada candidata **plugin 0.4.56** a partir da 0.4.55 aprovada visualmente. ZIP com estrutura na raiz e SHA256 `d7a1e7c576e98deca5d936cda76004578ca862fdfea6edcedd1d5d7298e712d9` (121965 bytes).
 - [x] Aba **CONTROLES REMOTOS** inserida ao lado de Chat/Links. Código do receptor, botão Vincular, estado e controles avançados foram **movidos do Chat/Links para a nova aba**, sem duplicar os IDs HTML. Ordem antiga personalizada das abas de 5 itens é migrada para 6 sem descartar preferências.
