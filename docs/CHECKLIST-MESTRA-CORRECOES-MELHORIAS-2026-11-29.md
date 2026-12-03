@@ -1,3 +1,11 @@
+## HF16 Samsung — instalação confirmada em campo (03/12/2026)
+- [x] Atualizador `stage-auto-update.sh --check` detectou HF16 sobre base HF15; `--apply-now` baixou candidata e criou backup.
+- [x] Usuário confirmou `/health` com `ok:true` e `build:"mobile-r8-r18-6-rp1-hf16-playback-latency-candidate"`, PWA pública ativa e 2 clientes (1 PWA + 1 PC).
+- [x] Log em 03/12/2026 00:08:31 BRT: `[OK] HF16 instalada automaticamente e health confirmado`; restart terminou com SSH porta 8022 e Nginx portas 8081/8443 ativos.
+- [ ] **Homologar correção de latência:** medir tempos de aceite e ACK do receptor para Play/Pausar, Parar, Início, tanto no plugin Spresenter como no controle remoto do celular; confirmar ausência de novos atrasos.
+- [ ] **Verificar preservação das cinco correções HF15:** gesto de áudio ao iniciar/recarregar, MP3/M4A só áudio, Chat/Links sem caixa de vídeo, YouTube em player separado e visível. O log de reinício não verificou HTTPS público externo.
+- **Status:** HF16 instalada e servidor saudável, comportamento funcional ainda pendente de testes.
+
 ## HF16 Playback — investigação de atraso e candidata de testes (03/12/2026)
 - [x] Usuário detalhou reprovação da HF15 (5/6): **comandos chegam com atraso tanto pelo plugin como pelo celular**; não se trata de comandos completamente indisponíveis. Manter demais 5 testes homologados.
 - [x] Código da HF15 analisado: receptor consultava `/api/playback/next` a cada 900 ms sem guarda de requisição em andamento; controle PWA consultava status a cada 2,5 s, criando latência visual adicional ao retorno confirmado.
