@@ -1,3 +1,10 @@
+## Plugin 0.4.55 — botão instalar condicionado ao manifesto (03/12/2026)
+- [x] Criada candidata plugin `0.4.55` a partir da `0.4.54` instalada pelo usuário. Corrigido bug de UX: `Instalar atualização` estava clicável mesmo quando a versão instalada 0.4.54 era superior à versão do GitHub 0.4.53.
+- [x] Agora `Instalar atualização` e `Baixar ZIP pelo GitHub` só habilitam se o manifesto válido anunciar versão superior (`available`) e não houver verificação em andamento. Ao perder disponibilidade, assistente fecha e arquivo verificado é invalidado; chamada manual do assistente com botão indisponível também é bloqueada.
+- [x] Informações e rótulos simplificados; ZIP raiz `manifest.json` + `dist/`, JS passou em `node --check`, CRC íntegro. SHA256 `4248fdaa50f1a9be66ed7649466f9371223957f5967c1bd1f87ed1d98aaec2aa`, 120984 bytes.
+- [ ] Validar no Spresenter 0.4.55: canal atual ainda 0.4.53, botões de baixar/instalar desabilitados; numa release futura superior ambos são habilitados; confirmar fallback/importação. **Ainda não publicado no GitHub; não é a HF14 integrada final**.
+- [ ] Aba Controles Remotos, comandos unificados nos cards e download de mídias permanecem pendentes; Samsung HF13 não deve receber mudanças automáticas por esta revisão parcial.
+
 ## Plugin 0.4.54 — botão Instalar atualização assistido (03/12/2026)
 - [x] Gerado candidato **plugin 0.4.54** com botão `Instalar atualização` no painel de Personalização → Versão e atualizações. O botão abre assistente para selecionar o ZIP do GitHub, compara tamanho e SHA-256 com `updates/plugin-test.json` e orienta importação pelo gerenciador nativo do Spresenter. Informa explicitamente que **não houve instalação automática nem confirmação** antes de reabrir a interface.
 - [x] ZIP na raiz com `manifest.json` e `dist/`, testado com ZIP CRC e `node --check`; SHA256 `cc45d511b7ae0603a220d8f21a14a761394bdabfbd7892ea5b79a1fbf9b36428`; 120835 bytes.
