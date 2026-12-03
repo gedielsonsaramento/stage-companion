@@ -1,3 +1,13 @@
+## HF15 Playback — homologação de campo 5/6, comandos remotos falharam (03/12/2026)
+- [x] PC Playback não exige indevidamente ativação de áudio e vídeo ao abrir.
+- [x] Após atualizar a página, reprodução/desbloqueio de áudio se comporta conforme bloqueios reais do navegador.
+- [x] Arquivo MP3/M4A reproduz somente áudio, sem abrir vídeo.
+- [x] Chat/Links não exibe mais caixa grande de vídeo.
+- [x] YouTube reproduz em player separado, com vídeo visível.
+- [ ] **REGRESSÃO/BUG CRÍTICO:** usuário reprovou teste `Play/Pausar, Parar e Início funcionam pelo plugin e pelos controles remotos` após instalar HF15. Ainda não foi informado quais botões/dispositivos falham nem o sintoma específico. Investigar fluxo completo comando plugin 0.4.56/PWA mobile → API Samsung HF15 → receptor PC, autenticação/pareamento, estado/mídia, ACK e temporização/polling; comparar com HF14 homologada anteriormente.
+- [ ] Não homologar HF15 para reprodução remota até corrigir e repetir testes em plugin e celular, para arquivos MP3/M4A e YouTube, incluindo após atualizar página.
+- **Resultado:** 5 de 6 testes aprovados; servidor ativo e health OK, mas operação remota **NÃO aprovada**.
+
 ## HF15 Samsung — instalação e atualização OTA confirmadas (03/12/2026)
 - [x] O usuário aplicou no Termux uma correção pontual do `stage-auto-update.sh`: consulta do manifesto via GitHub Contents API com decodificação Base64, preservando validações existentes. Backup do script em `$HOME/stage-auto-update/stage-auto-update.sh.bak-API-HF15`.
 - [x] Sintaxe `bash -n` aprovada e `--check` detectou nova HF15 enquanto o SHA ativo ainda era `aee8c81b1ea270769ae812cc4d7aeacbff0ebd24d24d8f635650e2363420f193` (HF14).
