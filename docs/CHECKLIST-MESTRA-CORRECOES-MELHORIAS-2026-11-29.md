@@ -1,3 +1,15 @@
+## Homologação em campo HF14 mídia — 7/8 testes (03/12/2026)
+- [x] Miniaturas JPG/PNG compactas na PWA.
+- [x] Fotos verticais sem cortes.
+- [x] Toque na foto abre visualização ampliada.
+- [x] Fechar visualização retorna corretamente ao Chat/Links.
+- [x] Vídeos só abrem ao acionar Reproduzir.
+- [x] Download do arquivo original funciona **na PWA**.
+- [x] Mensagens, Harpa, Oportunidade de Louvor e Playback seguem funcionando após HF14.
+- [ ] **HEIC/HEIF: teste pendente ou não aprovado**, sem indicação suficiente para afirmar se é bug de fallback ou formato não suportado no browser. Verificar com arquivo real HEIC/HEIF, captura e comportamento em Chrome/Edge; preservar download original e planejar conversão JPEG/WebP via PC/EXE (não sobrecarregar Termux legacy).
+- [ ] **Bug independente:** download de fotos **pelo plugin Spresenter**, ainda não corrigido. Não confundir com download da PWA, aprovado.
+- **Classificação:** HF14 mídia aprovada parcialmente (7/8 testes). Não declarar compatibilidade HEIC concluída.
+
 ## HF14 mídia — Samsung confirmado ativo por /health (03/12/2026)
 - [x] Operador confirmou `curl -sS http://127.0.0.1:8080/health` retornando `ok:true`, `public_pwa:true` e `build:"mobile-r8-r18-6-rp1-hf14-media-cards-candidate"`.
 - [x] Atualização HF14 efetivamente em execução no Samsung; clientes conectados na consulta: `pwa_clients_active:1`, `pc_clients_active:1`, `clients_total_active:2`.
