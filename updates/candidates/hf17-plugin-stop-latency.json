@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "version": "0.4.57",
+  "stage": "HF17",
+  "status": "test_candidate_local_not_published",
+  "component": "plugin Spresenter",
+  "base_version": "0.4.56",
+  "artifact": "StageCompanion-Plugin-0.4.57-HF17-PARAR-LATENCIA-DIAGNOSTICO-TESTE.zip",
+  "artifact_sha256": "a25d52d1098b12c019b14c0f105e2b6ee8e2f3ab125274399664ab0ee18f6171",
+  "changed_files": [
+    "dist/ui/team-chat.js",
+    "manifest.json"
+  ],
+  "observations": [
+    "0.4.56 stop and restart call same authenticated local bridge /api/playback/control",
+    "Plugin status polling originally every 2500ms; mobile HF16 faster",
+    "Only Stop on plugin slow; mobile Stop and other commands OK"
+  ],
+  "candidate_changes": [
+    "Status polling 1200ms with single-flight guard",
+    "After Stop accepted, confirmation polling every 450ms until ACK or 10-second threshold",
+    "Show command accepted latency and receiver ACK latency in plugin status"
+  ],
+  "tests": [
+    "node --check team-chat.js",
+    "node --check stage-updates-hf4.js",
+    "ZIP CRC and package root structure"
+  ],
+  "pending": [
+    "Real field test in Spresenter on one PC",
+    "Compare physical audio stop timing against UI acknowledgment",
+    "Do not touch Samsung HF16 or release auto OTA"
+  ]
+}
