@@ -3,12 +3,12 @@
   "product": "stage-companion",
   "channel": "plugin-test",
   "state": "available",
-  "message": "Canal de testes: plugin 0.4.53 HF14 GitHub direto. ZIP publicado e SHA-256 confirmado na release. Instalação manual no Spresenter; candidata ainda não homologada.",
+  "message": "Plugin 0.4.53 HF14 de testes: ZIP com manifest.json e dist/ na raiz (corrige importação pelo plugin 0.4.52). Instalação manual. Ainda não homologado.",
   "plugin": {
     "id": "com.stagecompanion.dev",
     "version": "0.4.53",
-    "asset_url": "https://github.com/gedielsonsaramento/stage-companion/releases/download/plugin-0.4.53-hf14-github-test/StageCompanion-Plugin-0.4.53-HF14-GITHUB-DIRETO-TESTE.zip",
-    "sha256": "2d1cefc546757a5e99758483809881deb82f582047ad383b2cdb7325b6d4f402",
-    "bytes": 119031
+    "asset_url": "https://github.com/gedielsonsaramento/stage-companion/releases/download/plugin-0.4.53-hf14-github-test/StageCompanion-Plugin-0.4.53-HF14-IMPORTACAO-CORRIGIDA.zip",
+    "sha256": "117875523c7c5b67950e40c4a413bf64b4f6641d3ee3b743acbcc82df42eea7e",
+    "bytes": 118479
   }
 }
