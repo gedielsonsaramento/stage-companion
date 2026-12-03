@@ -1,3 +1,10 @@
+## Plugin 0.4.53 — release publicada e anúncio no GitHub (03/12/2026)
+- [x] Release `plugin-0.4.53-hf14-github-test` publicada via `gh` no computador do operador; ZIP `StageCompanion-Plugin-0.4.53-HF14-GITHUB-DIRETO-TESTE.zip` com 119031 bytes, SHA256 `2d1cefc546757a5e99758483809881deb82f582047ad383b2cdb7325b6d4f402`.
+- [x] `updates/plugin-test.json` atualizado para `version: 0.4.53`, URL oficial, SHA e bytes, mantendo canal `plugin-test` e `state: available` (commit `38a08a3b19c5a24bbdd2c6ba09396675a973d539`).
+- [ ] Testar no Spresenter o painel de `Versão e atualizações`: consulta direta ao GitHub, comparação correta, download do ZIP e instalação manual.
+- [ ] Plugin 0.4.53 é candidata parcial para **atualizador**, não contém ainda a aba Controles Remotos, os comandos unificados nos cards nem a correção de download HEIC. Não declarar HF14 completa.
+- [ ] Plugin/EXE nos dois PCs e Samsung não foram alterados pela atualização do manifesto. Samsung segue em HF13 até candidata integrada publicada e instalada.
+
 ## HF14 — atualização manual do plugin pelo próprio GitHub (03/12/2026)
 - [x] Criado plugin candidato **0.4.53** derivado da candidata 0.4.52 para baixar release oficial do GitHub diretamente na UI, **sem EXE**. Versão instalada e disponível no manifesto `updates/plugin-test.json` e SHA-256 publicados são exibidos.
 - [x] Botão **Baixar ZIP pelo GitHub** só libera quando release publicada tem versão superior à instalada, state `available`, URL no repositório correto e SHA256 com 64 caracteres hex. Download direto abre release no navegador; SHA exibido para conferência **manual**, não valida bytes automaticamente.
