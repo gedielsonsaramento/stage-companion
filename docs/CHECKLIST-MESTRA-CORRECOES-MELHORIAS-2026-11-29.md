@@ -1,3 +1,13 @@
+## Plugin 0.4.56 — primeira integração de controles remotos e cards (03/12/2026)
+- [x] Gerada candidata **plugin 0.4.56** a partir da 0.4.55 aprovada visualmente. ZIP com estrutura na raiz e SHA256 `d7a1e7c576e98deca5d936cda76004578ca862fdfea6edcedd1d5d7298e712d9` (121965 bytes).
+- [x] Aba **CONTROLES REMOTOS** inserida ao lado de Chat/Links. Código do receptor, botão Vincular, estado e controles avançados foram **movidos do Chat/Links para a nova aba**, sem duplicar os IDs HTML. Ordem antiga personalizada das abas de 5 itens é migrada para 6 sem descartar preferências.
+- [x] Cards de mídia YouTube/arquivo com **Play/Pausar único**, **Parar** e **Início**, exibidos no card; Parar/Início somente habilitados para mídia ativa conforme estado do receptor. Removido `Copiar link` e incluído `Compartilhar` para URLs.
+- [x] Incluída interface para solicitar código de **controle remoto separado** através da sessão do operador e da ponte EXE (`POST /api/playback/control`, ação `pair_remote`); informa claramente quando ponte EXE não aceita ação. **Integração real do EXE ainda não comprovada**: Samsung HF13 usa internamente `/api/pc/playback` com `action=pair_remote` e autenticação de PC; não encaminhar tokens públicos diretamente.
+- [x] Sintaxe do JS de chat, updater e script HTML embutido verificada com Node; árvore HTML inspecionada, IDs sem duplicação e integridade ZIP aprovada.
+- [ ] **Testes em campo:** confirmar geração de código remoto, ações `stop` e `restart` por EXE (o endpoint Samsung `/api/pc/playback` observado admite play/pause/forward/back/restart, sem stop; a ponte local pode exigir revisão), comportamento do card ativo e status após ACK, UI da nova aba em ambos PCs.
+- [ ] Download de mídia pelo plugin e HEIC continuam pendentes, bem como layout Samsung HF14 definitivo; **não publicar como release nem declarar homologada** até resolver ponte e validação.
+- [ ] Distribuição permanece: ZIP manual no Spresenter; Samsung permanece em HF13 com futuro OTA via GitHub. O manifesto `updates/plugin-test.json` continua anunciando 0.4.53 enquanto 0.4.56 não é publicado.
+
 ## Plugin 0.4.55 — botão instalar condicionado ao manifesto (03/12/2026)
 - [x] Criada candidata plugin `0.4.55` a partir da `0.4.54` instalada pelo usuário. Corrigido bug de UX: `Instalar atualização` estava clicável mesmo quando a versão instalada 0.4.54 era superior à versão do GitHub 0.4.53.
 - [x] Agora `Instalar atualização` e `Baixar ZIP pelo GitHub` só habilitam se o manifesto válido anunciar versão superior (`available`) e não houver verificação em andamento. Ao perder disponibilidade, assistente fecha e arquivo verificado é invalidado; chamada manual do assistente com botão indisponível também é bloqueada.
