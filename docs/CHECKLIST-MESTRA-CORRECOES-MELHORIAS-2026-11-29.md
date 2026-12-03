@@ -1,3 +1,13 @@
+## HF15 Playback — candidata técnica preparada (03/12/2026)
+- [x] Inspecionado o código real `PLAYBACK_PAGE` e o iframe do Chat/Links na HF14 instalada.
+- [x] **Correção de origem:** removido bloqueio artificial `if(!unlocked)` que rejeitava todo Play após refresh. Agora o botão de gesto local só aparece se o navegador realmente bloquear a reprodução; mantém aviso e erro para operador.
+- [x] **Correção de tipo:** playback de arquivo `file` sem extensão passa a carregar MIME validado do servidor; `audio/*` usa `<audio>`, `video/*` usa `<video>`.
+- [x] **Layout:** receptor foi retirado do fluxo do histórico Chat/Links sem recarregar iframe; vídeo do YouTube permanece VISÍVEL em superfície separada quando reproduzido. Não foi criada extração de áudio do YouTube, proibida/não suportada pela API oficial.
+- [x] Candidata local HF15 `mobile-r8-r18-6-rp1-hf15-playback-gesture-layout-candidate`, SHA256 `4a8d94b360b467fe4f5a6fcb2fedfc071dd8cef15855b6b6d9bc445ce3164a47`; ZIP `StageCompanion-HF15-PLAYBACK-CANDIDATA-TESTE.zip` validado com Python AST, Node syntax JS e CRC.
+- [ ] Testes de interface/áudio com Chrome e Edge reais e plugin/controles 0.4.56. Teste automatizado de navegador não executado (ambiente bloqueou acesso localhost); **não afirmar homologação funcional**.
+- [ ] Sem release OTA, sem mudança no canal automático. Samsung permanece HF14 até aprovação de campo e publicação controlada.
+- [ ] Separadamente permanecem pendentes HEIC/HEIF e download de fotos no plugin Spresenter.
+
 ## HF15 — PC Playback: desbloqueio recorrente e vídeo indevido (03/12/2026)
 - [ ] **Falha reproduzida pelo operador após HF14 Samsung:** ao abrir/atualizar a PWA do receptor Playback, o navegador solicita novamente `Ativar áudio e vídeo`. Investigar rotina de boot, recriação do player, autoplay policy/gesture, state hydration e persistência de status na sessão; não prometer bypass de políticas de autoplay. Meta: desbloqueio no máximo uma vez por contexto permitido e aviso discreto somente se realmente bloqueado.
 - [ ] **Vídeo ainda aparece no receptor:** mover player/área de vídeo para visualização dedicada e remover bloco de vídeo do Chat/Links. Para arquivos próprios/autorizados de áudio, usar `<audio>` nativo sem painel visual; para links do YouTube, manter player visual conforme requisitos da API/termos, sem ocultá-lo ou extrair trilha de áudio.
