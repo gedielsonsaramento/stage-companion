@@ -1,3 +1,11 @@
+## HF14 — plugin exibe versão instalada e publicação GitHub (03/12/2026)
+- [x] Localizado no plugin `dist/ui/index.html` o texto desatualizado `v0.4.49`, apesar de o pacote de pareamento já ser `0.4.51`; localizado `stage-updates-hf4.js`, que dependia de EXE para verificar release.
+- [x] Gerado plugin **0.4.52 HF14 candidato**: mostra `v0.4.52` no cabeçalho e painel `Personalização → Versão e atualizações`, com versão instalada, versão anunciada por `updates/plugin-test.json`, badge de estado e canal TESTES. Consulta direta ao manifesto read-only, sem token.
+- [x] Comparação semântica de versões: só habilita `Baixar ZIP verificado` se a versão no GitHub for **superior** à local. A versão publicamente anunciada no manifesto hoje continua `0.4.50 HF8`: não anunciar falso update para `0.4.52`.
+- [x] Download mantém ponte autenticada do EXE com SHA-256 e instalação **manual** no Spresenter. Nenhuma atualização automática do plugin. Sintaxe de três JS validada e ZIP criado.
+- [ ] Validar painel no Spresenter em ambos PCs e atualização de anúncio depois que nova release **real** for publicada em `updates/plugin-test.json`; evitar substituir o canal estável por candidata não homologada.
+- [ ] UI de canais ESTÁVEL/BETA/ALPHA depende de manifestos de release confiáveis para cada canal; por enquanto somente TESTES verificado.
+
 ## HF14 — desempenho: PC Playback carregando YouTube ao abrir PWA (02/12/2026)
 - [ ] Relato: abrir a PWA no PC receptor Playback é lento porque a página ainda inicializa iframe/vídeo completo do YouTube, embora a operação da igreja exija sobretudo áudio.
 - [ ] Separar **Chat/Links** (apenas mensagens, cartões leves e metadados/thumbnail) de **Tela do receptor**; não inicializar iframe/API YouTube durante o carregamento geral da PWA; criar o player sob demanda após pareamento confirmado e comando explícito de reprodução.
