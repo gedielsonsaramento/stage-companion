@@ -1,3 +1,12 @@
+## HF14 Samsung — candidata pontual para cards de mídia (03/12/2026)
+- [x] A pedido do usuário, criada candidata isolada HF14 para **corrigir a caixa enorme de visualização de imagens** no Chat/Links sem redesenhar a PWA. Base HF13 SHA `aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40`.
+- [x] Nova candidata `mobile-r8-r18-6-rp1-hf14-media-cards-candidate` com SHA256 `aee8c81b1ea270769ae812cc4d7aeacbff0ebd24d24d8f635650e2363420f193`: miniaturas pequenas com proporção preservada, nome truncado, lightbox, vídeo sob demanda, lazy loading até 4 MiB, fallback de formatos e download original preservado.
+- [x] Classificação por extensão/MIME para JPG/JPEG, PNG, WebP, GIF, AVIF, BMP, HEIC/HEIF, MP4/WebM/MOV/M4V/OGV, formatos comuns de áudio; **prévia depende do codec nativo**. HEIC tenta nativo, com fallback; conversão HEIC para JPEG/WebP no PC **ainda não implementada**.
+- [x] Sintaxe Python + dois scripts JS extraídos e integridade ZIP aprovadas. Gerado pacote de publicação `StageCompanion-HF14-MIDIA-PUBLICACAO-GITHUB.zip` com publicador PowerShell e confirmação explícita.
+- [x] Metadados e documentação `updates/candidates/hf14-media-cards.json`, `docs/HF14-PWA-MIDIA-CARDS-CANDIDATA.md` publicados no GitHub.
+- [ ] Release binária HF14 **não publicada**; `updates/auto/channel.json` ainda deve permanecer apontando para HF13, até que operador aprove e publique via GitHub CLI. Após publicar, verificar promoção Actions, `/health` e testar mídias na PWA real.
+- [ ] Bug separado de **download de fotos pelo plugin Spresenter** segue pendente. HF14 mídia não corrige plugin e não altera EXE; integração HEIC por conversão no PC também pendente.
+
 ## HF14 — receptor PC: remover caixa de vídeo do Chat/Links (03/12/2026)
 - [ ] Captura real do notebook usado como receptor Playback mostra painel superior vazio `PC Playback · Conectado` e grande área reservada a vídeo, apesar de `0 mensagens`. Remover ambos do **Chat/Links**, preservando visual e navegação existentes, sem novo dashboard.
 - [ ] Chat/Links não deve carregar iframe/YouTube API ao abrir. Manter indicador de conexão discreto e histórico/compositor sem espaço reservado a mídia.
