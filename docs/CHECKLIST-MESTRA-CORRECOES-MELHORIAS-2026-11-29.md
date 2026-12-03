@@ -1,3 +1,16 @@
+## HF16 Playback — homologação 6/7, botão Parar lento apenas no plugin (03/12/2026)
+- [x] **Play/Pausar no plugin**: resposta rápida.
+- [ ] **Parar no plugin**: ainda apresenta atraso; usuário classificou `slow`, não `fail`. Tempo em milissegundos não informado.
+- [x] **Início no plugin**: resposta rápida.
+- [x] **Play/Pausar no celular**: resposta rápida.
+- [x] **Parar no celular**: resposta rápida.
+- [x] **Início no celular**: resposta rápida.
+- [x] Todas as cinco correções da HF15 permaneceram funcionando após HF16.
+- **Diagnóstico inicial:** como o `Parar` funciona rapidamente pela PWA do celular e demais comandos do plugin também são rápidos, priorizar investigação **pontual do caminho Parar no plugin 0.4.56**, evitando outra mudança ampla no servidor Samsung. Inspecionar handler do botão, envio HTTP, desabilitação temporária, estado do player, timeout e confirmação/ACK, comparando `Parar` contra `Início` e Play/Pausar; verificar diferença entre latência real e atualização visual. Não atribuir causa sem logs/medição.
+- [ ] Instrumentar tempos `click → request`, `request → accepted`, `accepted → receiver ACK`, `ACK → UI` no plugin e, se necessário, no receptor para comparação.
+- [ ] Criar **correção restrita ao plugin** se comprovado defeito local; manter Samsung HF16 e preservar sete funções avaliadas, Harpa, Oportunidade e Setlist.
+- **Situação:** HF16 **parcialmente homologada (6/7)**; não declarar problema resolvido até validar `Parar` do plugin.
+
 ## HF16 Samsung — instalação confirmada em campo (03/12/2026)
 - [x] Atualizador `stage-auto-update.sh --check` detectou HF16 sobre base HF15; `--apply-now` baixou candidata e criou backup.
 - [x] Usuário confirmou `/health` com `ok:true` e `build:"mobile-r8-r18-6-rp1-hf16-playback-latency-candidate"`, PWA pública ativa e 2 clientes (1 PWA + 1 PC).
