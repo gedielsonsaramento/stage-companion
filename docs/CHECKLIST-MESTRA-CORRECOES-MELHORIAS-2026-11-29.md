@@ -1,3 +1,13 @@
+## HF17 plugin 0.4.57 — investigação do Parar lento (03/12/2026)
+- [x] Código real analisado: plugin 0.4.56, `dist/ui/team-chat.js`; handlers `teamPlaybackStop` e `teamPlaybackStart` usam mesma `sendPlaybackCommand()` e mesma ponte autenticada `POST /api/playback/control`, diferindo apenas em `stop` / `restart`. O retorno do celular rápido e outros comandos do plugin rápidos não comprova falha de servidor.
+- [x] Suspeita verificável: plugin consultava `/api/playback/status` a cada **2.500 ms**, além de permitir requisições de status sobrepostas. HF16 PWA celular usa intervalo menor. Pode haver demora no **feedback visual**, mas não assumir que é a causa do atraso real do som.
+- [x] Preparada candidata **plugin 0.4.57 HF17**, ZIP `StageCompanion-Plugin-0.4.57-HF17-PARAR-LATENCIA-DIAGNOSTICO-TESTE.zip`, SHA256 `a25d52d1098b12c019b14c0f105e2b6ee8e2f3ab125274399664ab0ee18f6171`, com status geral 1.200 ms, polling de confirmação de Parar 450 ms e trava de requisições simultâneas.
+- [x] Feedback observável no plugin: tempo de aceite HTTP `envio` e tempo até ACK do receptor `ACK`, sem confirmar sucesso antes da resposta.
+- [x] Mudanças limitadas a `dist/ui/team-chat.js` e `manifest.json`; código principal, abas de Harpa/Setlist, EXE, atualizador e Samsung HF16 intocados. JS `node --check`, ZIP CRC e estrutura raiz validados.
+- [ ] **Candidata NÃO instalada nem homologada**: importar manualmente em somente um PC de testes; comparar momento real em que o áudio para versus feedback do botão. Registrar tempos para YouTube e MP3/M4A, além dos controles Play/Pausar e Início.
+- [ ] Se o áudio ainda demora com aceite HTTP baixo e ACK alto, investigar ponte EXE e receptor. Se áudio para imediatamente e UI tarda, corrigir sincronização visual. Caso contrário, reunir logs antes de mexer no servidor.
+- [ ] Bug independente de download de fotos pelo plugin e HEIC ainda pendentes.
+
 ## HF16 Playback — homologação 6/7, botão Parar lento apenas no plugin (03/12/2026)
 - [x] **Play/Pausar no plugin**: resposta rápida.
 - [ ] **Parar no plugin**: ainda apresenta atraso; usuário classificou `slow`, não `fail`. Tempo em milissegundos não informado.
