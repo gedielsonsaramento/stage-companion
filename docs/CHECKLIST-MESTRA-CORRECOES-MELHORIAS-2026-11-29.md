@@ -1,3 +1,11 @@
+## HF14 — receptor PC: remover caixa de vídeo do Chat/Links (03/12/2026)
+- [ ] Captura real do notebook usado como receptor Playback mostra painel superior vazio `PC Playback · Conectado` e grande área reservada a vídeo, apesar de `0 mensagens`. Remover ambos do **Chat/Links**, preservando visual e navegação existentes, sem novo dashboard.
+- [ ] Chat/Links não deve carregar iframe/YouTube API ao abrir. Manter indicador de conexão discreto e histórico/compositor sem espaço reservado a mídia.
+- [ ] Receptor YouTube deve utilizar visualização dedicada e player visível ao reproduzir; **não anunciar áudio-only do YouTube nem ocultar player em reprodução**. Para verdadeiro áudio sem vídeo, usar mídia de áudio própria/autorizada com player HTML5, compatível com o navegador.
+- [ ] Preservar controle remoto autenticado Play/Pausar, Parar e Início, estado sincronizado, reconexão, autoplay/unlock e compatibilidade do plugin 0.4.56 com Samsung HF13 durante migração.
+- [ ] Testar performance de abertura da PWA em PC com e sem Playback, consumo de rede, áudio e transição de player dedicado; nenhuma mudança de produção até homologação HF14.
+- **Status:** correção solicitada e catalogada; não implementada ou publicada nesta etapa. Samsung HF13 continua ativo.
+
 ## Bug pendente — download de fotos pelo plugin Spresenter (03/12/2026)
 - [ ] **Falha confirmada em campo pelo operador:** ao tentar baixar fotos/anexos de imagem recebidos no **Chat/Links do plugin Spresenter**, o download não é concluído. Registrado novamente após testes do plugin 0.4.56/HF14; não confundir com problema separado de prévia HEIC/HEIF na PWA.
 - [ ] Inspecionar os botões de download e a ação `Tentar novamente`, URLs retornadas pelo Samsung, autenticação/sessão, ponte de rede/EXE, salvamento no PC, nome e MIME de arquivos. Investigar por que o card indica `Salvo no PC` e simultaneamente `Indisponível no PC network`.
