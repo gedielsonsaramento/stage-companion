@@ -1,3 +1,11 @@
+## HF14 — captura mobile: gerador remoto ausente, modal cobre identidade, HEIC e download plugin (02/12/2026)
+- [ ] **Plugin 0.4.51:** candidata anterior corrige somente o sumiço do código **do receptor**, não implementa gerador específico de código **de controle remoto** no plugin. Implementar em `Playback → Dispositivos` via API HF13, com autenticação do operador, validade 600s, lista/expiração/revogação de dispositivos e garantia de que controladores não substituem receptor.
+- [ ] **Captura PWA Android HF13:** opções `Nome e vínculo` cobrem o editor de identificação e o histórico; mudar para tela/modal próprio com navegação clara, garantindo que `Alterar identificação` feche as opções e dê foco ao editor, inclusive teclado Android.
+- [ ] **HEIC/HEIF:** arquivo original baixa, mas navegador informa formato não suportado; construir pipeline de miniaturas JPEG/WebP com limites de memória, mime validado, preferencialmente no PC/EXE, sem apagar original; mostrar status de prévia/conversão.
+- [ ] **Plugin falha para baixar imagem:** depurar botão/URL, autorização, sessão, retorno HTTP, nomes e tipos MIME, e ponte de download do Spresenter; botão `Baixar original` deve funcionar mesmo sem prévia HEIC. Instrumentar ACK/erros visíveis.
+- [ ] **UX de controles remotos:** diferenciar receptor de controle, evitar `Receptor autorizado` simultâneo a `Pareamento necessário` sem contexto, e mostrar fluxo de vínculo sem códigos/tokens de administrador expostos.
+- [ ] Entregar ZIP do plugin para atualização manual nos PCs e nova candidata Samsung via release GitHub/OTA. **Não publicar OTA HF14 nem prometer homologação** até finalizar os componentes integrados e testes (PC1/PC2 + celulares).
+
 ## HF14 — início integrado, candidatas sem publicação OTA (02/12/2026)
 - [x] Inspecionada base real HF13 Samsung e snapshot plugin 0.4.50 do pacote `StageCompanion-CODIGO-PC-20261201-224651.zip`.
 - [x] Identificado bug de plugin: `playbackPoll` executava `hidePairCode()` sempre que `j.online`, ocultando código para novo vínculo enquanto receptor anterior está online; prazo de UI era 180 s contra 600 s da HF13.
