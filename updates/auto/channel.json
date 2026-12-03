@@ -2,10 +2,10 @@
   "schema": 1,
   "channel": "samsung-test-auto",
   "enabled": true,
-  "version": "HF15",
-  "asset_url": "https://github.com/gedielsonsaramento/stage-companion/releases/download/pwa-hf15-samsung-test/StageCompanion-Samsung-HF15-CANDIDATA.py",
-  "sha256": "4a8d94b360b467fe4f5a6fcb2fedfc071dd8cef15855b6b6d9bc445ce3164a47",
-  "previous_sha256": "aee8c81b1ea270769ae812cc4d7aeacbff0ebd24d24d8f635650e2363420f193",
-  "build": "mobile-r8-r18-6-rp1-hf15-playback-gesture-layout-candidate",
+  "version": "HF16",
+  "asset_url": "https://github.com/gedielsonsaramento/stage-companion/releases/download/pwa-hf16-samsung-test/StageCompanion-Samsung-HF16-CANDIDATA.py",
+  "sha256": "a8457bf251b6579c64bda898bbd3b0fff951bbfa2777904ee9f2e7df29f289d3",
+  "previous_sha256": "4a8d94b360b467fe4f5a6fcb2fedfc071dd8cef15855b6b6d9bc445ce3164a47",
+  "build": "mobile-r8-r18-6-rp1-hf16-playback-latency-candidate",
   "notes": "Promovido automaticamente apos release validada. Instalacao Samsung 03:00-04:59 BRT."
 }
