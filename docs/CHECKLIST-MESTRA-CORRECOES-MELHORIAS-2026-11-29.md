@@ -1,3 +1,9 @@
+## HF14 mídia — publicação e promoção OTA confirmadas (03/12/2026)
+- [x] Usuário executou `PUBLICAR-HF14-MIDIA-GITHUB.ps1` e confirmou `PUBLICAR`; release `pwa-hf14-samsung-test` criada.
+- [x] Leitura direta de `updates/auto/channel.json`: versão `HF14`, asset `StageCompanion-Samsung-HF14-CANDIDATA.py`, SHA256 `aee8c81b1ea270769ae812cc4d7aeacbff0ebd24d24d8f635650e2363420f193`, SHA anterior HF13 `aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40`, build `mobile-r8-r18-6-rp1-hf14-media-cards-candidate`.
+- [ ] Confirmar instalação automática ou manualmente acionada no Samsung por `--status` e `/health`. Não homologar apenas pela publicação.
+- [ ] Testar imagens vertical/horizontal JPG/PNG, vídeos sob demanda, HEIC fallback e download original na PWA após instalação. Download de imagens no plugin ainda é bug independente e não corrigido nesta candidata.
+
 ## HF14 Samsung — candidata pontual para cards de mídia (03/12/2026)
 - [x] A pedido do usuário, criada candidata isolada HF14 para **corrigir a caixa enorme de visualização de imagens** no Chat/Links sem redesenhar a PWA. Base HF13 SHA `aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40`.
 - [x] Nova candidata `mobile-r8-r18-6-rp1-hf14-media-cards-candidate` com SHA256 `aee8c81b1ea270769ae812cc4d7aeacbff0ebd24d24d8f635650e2363420f193`: miniaturas pequenas com proporção preservada, nome truncado, lightbox, vídeo sob demanda, lazy loading até 4 MiB, fallback de formatos e download original preservado.
