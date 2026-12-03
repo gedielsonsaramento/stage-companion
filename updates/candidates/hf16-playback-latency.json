@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "version": "HF16",
+  "status": "local_candidate_not_published",
+  "base": "HF15",
+  "base_sha256": "4a8d94b360b467fe4f5a6fcb2fedfc071dd8cef15855b6b6d9bc445ce3164a47",
+  "build": "mobile-r8-r18-6-rp1-hf16-playback-latency-candidate",
+  "sha256": "a8457bf251b6579c64bda898bbd3b0fff951bbfa2777904ee9f2e7df29f289d3",
+  "artifact": "StageCompanion-HF16-PLAYBACK-LATENCIA-CANDIDATA-TESTE.zip",
+  "scope": "Samsung PWA only (HF15 preserved)",
+  "changes": [
+    "Receiver command polling 900ms->500ms, no overlapping requests",
+    "Remote PWA command status refresh 2500ms->850ms while visible/pending; no overlapping requests",
+    "Show remote command acceptance latency and receiver ACK latency in milliseconds",
+    "Reduce temporary play/pause button disable to 700ms; verify ACK before success"
+  ],
+  "limitations": [
+    "No field latency measurements yet",
+    "Performance improvement needs real device testing",
+    "Plugin embedded code 0.4.56 unchanged",
+    "YouTube player visibility preserved",
+    "No GitHub release; do not promote OTA without field tests"
+  ],
+  "checks": [
+    "Python AST/compile",
+    "3 embedded JS Node syntax checks",
+    "ZIP CRC"
+  ]
+}
