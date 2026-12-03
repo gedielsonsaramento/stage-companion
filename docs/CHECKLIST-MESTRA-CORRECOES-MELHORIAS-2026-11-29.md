@@ -1,3 +1,12 @@
+## HF16 Playback — investigação de atraso e candidata de testes (03/12/2026)
+- [x] Usuário detalhou reprovação da HF15 (5/6): **comandos chegam com atraso tanto pelo plugin como pelo celular**; não se trata de comandos completamente indisponíveis. Manter demais 5 testes homologados.
+- [x] Código da HF15 analisado: receptor consultava `/api/playback/next` a cada 900 ms sem guarda de requisição em andamento; controle PWA consultava status a cada 2,5 s, criando latência visual adicional ao retorno confirmado.
+- [x] Candidata HF16 `mobile-r8-r18-6-rp1-hf16-playback-latency-candidate`, SHA256 `a8457bf251b6579c64bda898bbd3b0fff951bbfa2777904ee9f2e7df29f289d3`, sobre base HF15 SHA256 `4a8d94b360b467fe4f5a6fcb2fedfc071dd8cef15855b6b6d9bc445ce3164a47`.
+- [x] Ajustados polling de receptor para 500 ms e status de controle para 850 ms (ativo/pendente), bloqueio de consultas simultâneas, retorno visual com tempo entre envio HTTP/ACK do receptor, preservando layout, arquivos de áudio e player YouTube.
+- [x] Python AST/compilação, 3 scripts JS `node --check`, ZIP CRC aprovados. Artefato de teste `StageCompanion-HF16-PLAYBACK-LATENCIA-CANDIDATA-TESTE.zip` gerado localmente. Metadados em `updates/candidates/hf16-playback-latency.json` registrados no GitHub.
+- [ ] **Nenhuma release HF16 publicada, OTA e Samsung permanecem HF15.** Testar latência em campo com plugin 0.4.56 e celular, observando tempos informados e os 5 testes já aprovados, antes de publicar candidato.
+- [ ] Caso atraso continue, coletar tempo de aceite HTTP versus ACK do receptor e diferenciar atraso de rede/WAN, polling, carregamento YouTube e sincronização da UI do plugin (plugin pode ter polling próprio); avaliar upgrade mais profundo apenas com dados.
+
 ## HF15 Playback — homologação de campo 5/6, comandos remotos falharam (03/12/2026)
 - [x] PC Playback não exige indevidamente ativação de áudio e vídeo ao abrir.
 - [x] Após atualizar a página, reprodução/desbloqueio de áudio se comporta conforme bloqueios reais do navegador.
