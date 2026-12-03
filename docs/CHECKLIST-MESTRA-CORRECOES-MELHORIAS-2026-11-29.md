@@ -1,3 +1,11 @@
+## HF15 Samsung — instalação e atualização OTA confirmadas (03/12/2026)
+- [x] O usuário aplicou no Termux uma correção pontual do `stage-auto-update.sh`: consulta do manifesto via GitHub Contents API com decodificação Base64, preservando validações existentes. Backup do script em `$HOME/stage-auto-update/stage-auto-update.sh.bak-API-HF15`.
+- [x] Sintaxe `bash -n` aprovada e `--check` detectou nova HF15 enquanto o SHA ativo ainda era `aee8c81b1ea270769ae812cc4d7aeacbff0ebd24d24d8f635650e2363420f193` (HF14).
+- [x] Execução `--apply-now` em 02/12/2026 23:56 BRT: release HF15 baixada; backup HF14 `$HOME/stage-auto-update/backups/server_before_HF15-20261202-235632.py`; resultado `[OK] HF15 instalada automaticamente e health confirmado`.
+- [x] `/health` retornou `ok:true`, `build:"mobile-r8-r18-6-rp1-hf15-playback-gesture-layout-candidate"`, `public_pwa:true`, 1 cliente PWA e 1 PC ativos.
+- [ ] **Homologação funcional do PC Playback ainda pendente**: refresh e desbloqueio de áudio, arquivo MP3/M4A sem player de vídeo, vídeo YouTube separado e visível, controle remoto Play/Pausar, Parar, Início e reconexão.
+- [ ] Futuro: incorporar a correção do `stage-auto-update.sh` ao pacote oficial de instalação do Samsung, para evitar cache do endpoint raw em outras instalações.
+
 ## HF15 Playback — candidata técnica preparada (03/12/2026)
 - [x] Inspecionado o código real `PLAYBACK_PAGE` e o iframe do Chat/Links na HF14 instalada.
 - [x] **Correção de origem:** removido bloqueio artificial `if(!unlocked)` que rejeitava todo Play após refresh. Agora o botão de gesto local só aparece se o navegador realmente bloquear a reprodução; mantém aviso e erro para operador.
