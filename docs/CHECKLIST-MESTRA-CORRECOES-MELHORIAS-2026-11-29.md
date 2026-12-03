@@ -1,3 +1,11 @@
+## HF14 — atualização manual do plugin pelo próprio GitHub (03/12/2026)
+- [x] Criado plugin candidato **0.4.53** derivado da candidata 0.4.52 para baixar release oficial do GitHub diretamente na UI, **sem EXE**. Versão instalada e disponível no manifesto `updates/plugin-test.json` e SHA-256 publicados são exibidos.
+- [x] Botão **Baixar ZIP pelo GitHub** só libera quando release publicada tem versão superior à instalada, state `available`, URL no repositório correto e SHA256 com 64 caracteres hex. Download direto abre release no navegador; SHA exibido para conferência **manual**, não valida bytes automaticamente.
+- [x] Sintaxe JS e integridade ZIP validadas. SHA256 ZIP candidato `2d1cefc546757a5e99758483809881deb82f582047ad383b2cdb7325b6d4f402`. Documentação `docs/HF14-PLUGIN-GITHUB-DIRETO.md`.
+- [ ] **Publicar release real** `plugin-0.4.53-hf14-github-test` (ZIP) via GitHub CLI do operador; apenas depois atualizar `updates/plugin-test.json` com o SHA real, URL e bytes.
+- [ ] Testar UX GitHub direto/importação manual no plugin nos dois PCs, depois integrar à versão completa HF14 com aba `Controles Remotos`, comandos nos cards e download mídia.
+- [ ] Não confundir publicação de ZIP/plugin com atualização automática do Samsung. HF13 Samsung continua instalada.
+
 ## HF14 plugin — comandos no card e aba Controles Remotos (03/12/2026)
 - [ ] No plugin, colocar **▶ Play / ⏸ Pausar em botão único com status confirmado do receptor**, **■ Parar** e **↤ Início** em cada card YouTube/Playback; preservar autorização, ACK, falhas e controle de card de faixa ativa. Evitar mostrar Pausar em card de música diferente.
 - [ ] Retirar `Copiar link` dos cards; manter `Abrir`, `Editar` e `Compartilhar` (compartilhamento nativo ou cópia como fallback).
