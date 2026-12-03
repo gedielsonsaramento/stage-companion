@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "version": "HF14",
+  "channel": "samsung-test-auto",
+  "state": "candidate_ready_not_published",
+  "release_tag": "pwa-hf14-samsung-test",
+  "asset_name": "StageCompanion-Samsung-HF14-CANDIDATA.py",
+  "sha256": "aee8c81b1ea270769ae812cc4d7aeacbff0ebd24d24d8f635650e2363420f193",
+  "previous_sha256": "aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40",
+  "build": "mobile-r8-r18-6-rp1-hf14-media-cards-candidate",
+  "scope": "Samsung public PWA only; narrow media cards hotfix; no plugin, no EXE",
+  "features": [
+    "compact thumbnails preserving portrait aspect ratio",
+    "image lightbox",
+    "video player only on tap",
+    "lazy previews up to 4MiB",
+    "HEIC native attempt and explicit fallback without conversion"
+  ],
+  "limitations": [
+    "HEIC/JPEG conversion still requires PC integration",
+    "plugin image download bug still open",
+    "field testing on Samsung pending",
+    "HF14 layout & pairing revisions deferred"
+  ],
+  "tests": "Python AST+py_compile, 2 embedded JS syntax checks, ZIP integrity"
+}
