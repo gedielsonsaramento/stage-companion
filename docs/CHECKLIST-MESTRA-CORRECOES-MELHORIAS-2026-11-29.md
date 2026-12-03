@@ -1,3 +1,9 @@
+## HF14 mídia — Samsung confirmado ativo por /health (03/12/2026)
+- [x] Operador confirmou `curl -sS http://127.0.0.1:8080/health` retornando `ok:true`, `public_pwa:true` e `build:"mobile-r8-r18-6-rp1-hf14-media-cards-candidate"`.
+- [x] Atualização HF14 efetivamente em execução no Samsung; clientes conectados na consulta: `pwa_clients_active:1`, `pc_clients_active:1`, `clients_total_active:2`.
+- [ ] **Homologação de mídias ainda pendente:** comparar prévias de JPG e PNG, imagem vertical/ampliada e vídeo reproduzido sob demanda, confirmar baixar arquivo original e verificar fallback HEIC/HEIF.
+- [ ] **Não interpretar HF14 mídia como HF14 integrada:** nova aba/controles do plugin 0.4.56 testados separadamente; conversão real HEIC e download de fotos do plugin ainda pendentes.
+
 ## HF14 mídia — publicação e promoção OTA confirmadas (03/12/2026)
 - [x] Usuário executou `PUBLICAR-HF14-MIDIA-GITHUB.ps1` e confirmou `PUBLICAR`; release `pwa-hf14-samsung-test` criada.
 - [x] Leitura direta de `updates/auto/channel.json`: versão `HF14`, asset `StageCompanion-Samsung-HF14-CANDIDATA.py`, SHA256 `aee8c81b1ea270769ae812cc4d7aeacbff0ebd24d24d8f635650e2363420f193`, SHA anterior HF13 `aca8b6ca508ca9dc2f55ad8fdfda2f2d76188cd3f8df22d2d8e6ca483e86de40`, build `mobile-r8-r18-6-rp1-hf14-media-cards-candidate`.
