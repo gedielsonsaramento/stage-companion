@@ -1,3 +1,11 @@
+## Plugin 0.4.52 → 0.4.53: erro ZIP incompleto (03/12/2026)
+- [x] Captura mostra consulta GitHub correta (instalado 0.4.52, disponível 0.4.53), porém downloader legado do **plugin 0.4.52 via EXE** falha com `ZIP incompleto: manifest.json, dist/code.js ou dist/ui/index.html ausente`.
+- [x] Inspeção da release local 0.4.53 revelou estrutura com prefixo `plugin/`: `plugin/manifest.json`, `plugin/dist/code.js`, `plugin/dist/ui/index.html`. O validador legado exige esses caminhos **na raiz**, explicando o erro.
+- [x] Gerado pacote corrigido de importação manual **0.4.53** com `manifest.json` e `dist/` na raiz. SHA256 `117875523c7c5b67950e40c4a413bf64b4f6641d3ee3b743acbcc82df42eea7e`; 118479 bytes. Conteúdo JS inalterado, integridade ZIP validada; **Spresenter real ainda não testado**.
+- [x] Gerado publicador PowerShell para enviar ZIP corrigido como **novo asset** na release 0.4.53 existente; precisa ser executado no PC com gh autenticado. **Manifesto plugin-test.json continua apontando para ZIP antigo até novo upload e atualização confirmada.**
+- [ ] Depois de confirmar novo asset no GitHub, atualizar `updates/plugin-test.json` para URL/SHA/tamanho do ZIP corrigido, testar download pela versão 0.4.52 (EXE) e atualização direta 0.4.53.
+- [ ] Ajustar posteriormente o downloader EXE para aceitar com segurança ZIP com um único prefixo de pasta `plugin/` e normalizar estrutura, evitando regressão nas releases futuras.
+
 ## Plugin 0.4.53 — release publicada e anúncio no GitHub (03/12/2026)
 - [x] Release `plugin-0.4.53-hf14-github-test` publicada via `gh` no computador do operador; ZIP `StageCompanion-Plugin-0.4.53-HF14-GITHUB-DIRETO-TESTE.zip` com 119031 bytes, SHA256 `2d1cefc546757a5e99758483809881deb82f582047ad383b2cdb7325b6d4f402`.
 - [x] `updates/plugin-test.json` atualizado para `version: 0.4.53`, URL oficial, SHA e bytes, mantendo canal `plugin-test` e `state: available` (commit `38a08a3b19c5a24bbdd2c6ba09396675a973d539`).
