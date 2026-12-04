@@ -11,7 +11,8 @@ A implementação adotada lê a imagem aplicada em `.bg` ao abrir o Chat e quand
 ## Escopo e validação
 
 - **Aprovado no ASUS:** formas do papel de parede apareceram desfocadas atrás do Chat. A imagem colorida usada no laboratório é uma amostra e não deve entrar no pacote oficial.
-- **No mesmo pacote, mas pendente em uso real:** a nova bolha única de foto/vídeo com detalhes e ações no próprio bloco.
+- **Verificado visualmente no ASUS:** o link do YouTube aparece como cartão com miniatura e ações; a foto aparece em uma única bolha com nome, detalhes e ações. A execução do vídeo e o download do original ainda precisam ser testados.
+- **Ajuste de rótulo pendente:** no ASUS, a foto mostra “Temporário no Samsung”. Preferir um rótulo neutro, como “Temporário no servidor”, em uma revisão futura.
 - **Antes de publicar:** conferir com o papel de parede real, validar celular e tablet, rolagem, foto, vídeo sob toque, download e edição do vínculo de Playback. O comando Parar e suas regras de acesso não fazem parte desta mudança.
 - Não alterar a versão oficial, o atualizador do GitHub, o plugin, o EXE, o endereço da PWA nem as configurações dos servidores ao registrar esta nota.
 
