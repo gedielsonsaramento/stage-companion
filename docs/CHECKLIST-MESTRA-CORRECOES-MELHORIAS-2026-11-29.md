@@ -1,3 +1,11 @@
+## HF17 — efeito vidro ASUS → Samsung: pronta para liberar OTA (06/12/2026)
+- [x] Recriada candidata HF17 sobre HF16 com SHA base `a8457bf251b6579c64bda898bbd3b0fff951bbfa2777904ee9f2e7df29f289d3`, usando segunda implementação ASUS aprovada documentada em `docs/PWA-CHAT-LINKS-VIDRO-2026-12-04.md`.
+- [x] HF17 build `mobile-r8-r18-6-rp1-hf17-chat-glass-asus-approved-candidate`; SHA final `e38c5a7535af617b8c70fd33d1282c6474d7a940ab2b48b6a179f841dec3eba3`. CSS de desfoque no pseudo-elemento e JavaScript com atualização ao abrir Chat e ao aplicar aparência; sem imagem de demonstração, preservando os controles/mídias HF16.
+- [x] Sintaxe Python AST e três scripts JS `node --check`, ZIP CRC validados. Pacote de publicação Windows `StageCompanion-HF17-CHAT-VIDRO-PUBLICACAO-GITHUB.zip` preparado, com script PowerShell que verifica SHA interno, autenticação GitHub CLI, inexistência de tag e confirmação `PUBLICAR-HF17`.
+- [x] Metadados e documentação de candidata HF17 corrigidos no GitHub com SHA final.
+- [ ] **Release binária HF17 não criada automaticamente pelo conector GitHub desta sessão**. Publicar no Windows executando publicador com `gh release create`, como nas HF14–HF16; só então o workflow promove OTA. Canal HF16 permanece ativo até confirmação de nova release.
+- [ ] **ATENÇÃO:** Samsung configurado para consulta e instalação automática aproximadamente a cada uma hora. A publicação HF17 poderá reiniciar servidor em qualquer horário; executar apenas em janela segura, depois confirmar `/health` e homologar visual com wallpaper real.
+
 ## HF17 plugin 0.4.57 — investigação do Parar lento (03/12/2026)
 - [x] Código real analisado: plugin 0.4.56, `dist/ui/team-chat.js`; handlers `teamPlaybackStop` e `teamPlaybackStart` usam mesma `sendPlaybackCommand()` e mesma ponte autenticada `POST /api/playback/control`, diferindo apenas em `stop` / `restart`. O retorno do celular rápido e outros comandos do plugin rápidos não comprova falha de servidor.
 - [x] Suspeita verificável: plugin consultava `/api/playback/status` a cada **2.500 ms**, além de permitir requisições de status sobrepostas. HF16 PWA celular usa intervalo menor. Pode haver demora no **feedback visual**, mas não assumir que é a causa do atraso real do som.
