@@ -13,7 +13,7 @@ Fonte da aprovação ASUS: [PWA-CHAT-LINKS-VIDRO-2026-12-04.md](./PWA-CHAT-LINKS
 
 ## Artefato HF17
 - Build: `mobile-r8-r18-6-rp1-hf17-chat-glass-asus-approved-candidate`
-- SHA-256: `433ff520f61638703329819c8017929485824d3aad23e18a7dcd705881375004`
+- SHA-256: `e38c5a7535af617b8c70fd33d1282c6474d7a940ab2b48b6a179f841dec3eba3`
 - SHA base HF16: `a8457bf251b6579c64bda898bbd3b0fff951bbfa2777904ee9f2e7df29f289d3`
 - Asset release planejado: `StageCompanion-Samsung-HF17-CANDIDATA.py`
 - Tag planejada: `pwa-hf17-samsung-test`
