@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "version": "HF17",
+  "channel": "samsung-test-auto",
+  "state": "candidate_prepared_release_not_published",
+  "release_tag": "pwa-hf17-samsung-test",
+  "asset_name": "StageCompanion-Samsung-HF17-CANDIDATA.py",
+  "build": "mobile-r8-r18-6-rp1-hf17-chat-glass-asus-approved-candidate",
+  "sha256": "433ff520f61638703329819c8017929485824d3aad23e18a7dcd705881375004",
+  "previous_sha256": "a8457bf251b6579c64bda898bbd3b0fff951bbfa2777904ee9f2e7df29f289d3",
+  "base": "HF16 Samsung",
+  "reference": "docs/PWA-CHAT-LINKS-VIDRO-2026-12-04.md",
+  "scope": "PWA Chat/Links CSS+JS only, second ASUS-approved glass implementation",
+  "features": [
+    "Copies .bg background image into teamSheet before pseudo-element with blur(11px)",
+    "Keeps text buttons media and playback elements sharp",
+    "Refreshes when opening panel and after applying appearance changes",
+    "No demo wallpaper, no changes to EXE/plugin/Playback"
+  ],
+  "checks": [
+    "Python compile+AST",
+    "Embedded PWA JavaScript syntax via node --check",
+    "ZIP CRC"
+  ],
+  "remaining": [
+    "Real Android/mobile/browser tests on Samsung",
+    "Playback and attachment regression tests",
+    "Release and OTA promotion not performed"
+  ]
+}
