@@ -1,0 +1,501 @@
+--- a/dist/ui/index.html
++++ b/dist/ui/index.html
+@@ -233,9 +233,20 @@
+ .scInstallStep small{color:#b2c7d9}
+ .scInstallStep p{margin:0;line-height:1.45}
+ #scInstallVerifyStatus{white-space:pre-wrap;overflow-wrap:anywhere}
++</style><style>
++#pc2RoleSection{width:100%;margin:12px 0;padding:12px;border:1px solid #405879;border-radius:12px}
++#pc2RoleSection h3,#pc2RoleSection p{margin:5px 0}
++.pc2RoleCard{background:#172e48;border:1px solid #506d96;border-radius:10px;margin:8px 0;padding:9px}
++.pc2RoleButtons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.pc2RoleCommand{display:block;margin-top:5px;color:#c5d9ef}
++.pc2RoleButtons button:disabled{opacity:.55}#pc2RoleNotice:empty{display:none!important}
++#controles.pc2RolesReady #stagePlaybackControls,#controles.pc2RolesReady .scRemoteRole,#teamPlaybackChatStatus[hidden]{display:none!important}
++#teamPlaybackChatStatus{margin:4px 0;color:#ffb3b3;font-size:12px}
++button[data-shared-playback-tone=playing]{box-shadow:0 0 0 2px #62f5a5,0 0 16px 3px #49f6959e!important}
++button[data-shared-playback-tone=stopped]{box-shadow:0 0 0 2px #ff718d,0 0 16px 3px #ff547a99!important}
++button[data-shared-playback-tone=waiting]{box-shadow:0 0 0 2px #ffd37a,0 0 16px 3px #ffc04785!important}
+ </style></head>
+ <body><main class="app">
+-<div class="head"><div class="scCompactIdentity" title="Stage Companion DEV · versão 0.4.53 · HF12-RC1-CHAT-PLAY-HF7 — União e ordem física dos hinos"><h1 aria-label="Stage Companion">SC</h1><div class="sub" title="HF12-RC1-CHAT-PLAY-HF7">v0.4.56</div></div></div><button id="sync" class="syncBtn idle" type="button" aria-busy="false" aria-describedby="syncNotice"><span id="syncLed" class="syncLed" aria-hidden="true"></span><span id="syncIcon" class="syncIcon" aria-hidden="true"></span><span id="syncLabel">SINCRONIZAR</span></button></div>
++<div class="head"><div class="scCompactIdentity" title="Stage Companion DEV · versão 0.4.53 · HF12-RC1-CHAT-PLAY-HF7 — União e ordem física dos hinos"><h1 aria-label="Stage Companion">SC</h1><div class="sub" title="HF12-RC1-CHAT-PLAY-HF7">v0.4.69</div></div></div><button id="sync" class="syncBtn idle" type="button" aria-busy="false" aria-describedby="syncNotice"><span id="syncLed" class="syncLed" aria-hidden="true"></span><span id="syncIcon" class="syncIcon" aria-hidden="true"></span><span id="syncLabel">SINCRONIZAR</span></button></div>
+ 
+ <div id="syncNotice" class="syncNotice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+ <div class="tabs" id="stageTabs" aria-label="Abas do Stage Companion — arraste para personalizar a ordem" title="Arraste as abas horizontalmente para alterar a ordem">
+@@ -320,7 +331,7 @@
+ 
+ <section id="chatlinks" class="page">
+ <div class="card teamPluginCard">
+- <div class="teamPluginHead"><div><strong>CHAT / LINKS</strong> <span id="teamUnread" class="teamUnread" hidden>0</span><div id="teamInfo" class="note" role="status">Conectando...</div></div>
++ <div class="teamPluginHead"><div><strong>CHAT / LINKS</strong> <span id="teamUnread" class="teamUnread" hidden>0</span><div id="teamInfo" class="note" role="status">Conectando...</div><div id="teamPlaybackChatStatus" role="status" hidden></div></div>
+  <div class="teamPluginHeadBtns"><button id="teamNoticeSwitch" type="button" title="Avisos de mensagens novas enquanto o painel do Spresenter estiver aberto">🔕 Ativar avisos</button><button id="teamRefresh" type="button" aria-label="Atualizar conversa">↻ Atualizar</button><button id="teamClear" class="danger" type="button">Limpar conversa</button></div></div>
+  <div id="teamNoticeBanner" class="teamNoticeBanner" role="status" hidden></div>
+  <div id="teamClearDialog" class="teamClearDialog" role="alertdialog" aria-labelledby="teamClearTitle" aria-describedby="teamClearDescription" hidden>
+@@ -424,7 +435,12 @@
+ <div class="card scRemotePanel">
+  <div class="title">CONTROLES REMOTOS</div>
+  <p class="note">Gerencie separadamente o computador que reproduz e os celulares que enviam comandos. Os códigos expiram após 10 minutos.</p>
+- <div id="stagePlaybackControls" class="stagePlaybackControls" aria-label="Controle remoto do PC Playback">
++ <section id="pc2RoleSection" aria-label="PWAs e permissões">
++    <h3>PWAs e permissões</h3>
++    <button id="pc2RoleRefresh" type="button">Atualizar cartões</button>
++    <p id="pc2RoleNotice" role="status"></p><div id="pc2RoleCards"></div>
++   </section>
++<div id="stagePlaybackControls" class="stagePlaybackControls" aria-label="Controle remoto do PC Playback">
+   <div class="stagePlaybackToolbar">
+    <span id="stagePlaybackStatus" role="status" title="Estado confirmado pelo PC Playback">PC Playback · verificando…</span>
+    <button type="button" id="stagePlaybackPair" title="Gerar código para receptor Playback (substitui o receptor anterior após vínculo)" aria-expanded="false" aria-controls="stagePlaybackPairCode">Vincular</button>
+@@ -456,7 +472,7 @@
+ <div class="card" id="scPluginUpdates" aria-label="Atualizações do plugin via GitHub">
+  <div class="title">VERSÃO E ATUALIZAÇÕES</div>
+  <div class="scVersionStatusBar" aria-label="Versões do plugin">
+-  <span><small>Instalado</small><strong id="scPluginInstalledVersion">v0.4.56</strong></span>
++  <span><small>Instalado</small><strong id="scPluginInstalledVersion">v0.4.69</strong></span>
+   <span><small>GitHub · Testes</small><strong id="scPluginGithubVersion">Consultando…</strong></span>
+   <span id="scPluginVersionBadge" class="scVersionBadge">Verificando</span>
+  </div>
+--- a/dist/ui/sc-ui1.css
++++ b/dist/ui/sc-ui1.css
+@@ -85,3 +85,7 @@
+    transition:none!important;
+  }
+ }
++
++#chatlinks #teamAttach[data-stage-clip="notice"][data-stage-paused="false"] .stageClipBadge{animation:stageClipCue .45s ease-in-out 3}
++@keyframes stageClipCue{50%{opacity:.42;transform:scale(.88)}}
++@media(prefers-reduced-motion:reduce){#chatlinks #teamAttach .stageClipBadge{animation:none!important}}
+--- a/dist/ui/stage-clip-hf4.js
++++ b/dist/ui/stage-clip-hf4.js
+@@ -94,7 +94,7 @@
+   sync();
+  }
+  function sync(){
+-  var show=!!sheet.classList.contains('active')&&!document.hidden;
++  var show=!document.hidden&&(sheet.classList.contains('active')||(button.getClientRects&&button.getClientRects().length>0));
+   button.setAttribute('data-stage-paused',show?'false':'true');
+   if(!show){visible=false;if(raf)window.cancelAnimationFrame(raf);raf=0;return}
+   if(!visible){visible=true;rect=null;var t=now();lastFrame=t;nextBlink=t+2200;nextIdle=t+12000;
+@@ -142,7 +142,8 @@
+ }
+ // The tab can be hidden when the UI starts. No busy frame loop in hidden tabs.
+ var observer=window.MutationObserver?new MutationObserver(function(){if(animator)animator.sync()}):null;
+-if(observer)observer.observe(sheet,{attributes:true,attributeFilter:['class']});
++if(observer)observer.observe(sheet,{attributes:true,attributeFilter:['class','style','hidden']});
+ document.addEventListener('visibilitychange',function(){if(animator)animator.sync()});
++window.addEventListener('pageshow',function(){if(animator)animator.sync()});
+ window.StageClipHF4={setState:setState,sync:function(){if(animator)animator.sync()}};
+ })();
+--- a/dist/ui/team-chat.js
++++ b/dist/ui/team-chat.js
+@@ -35,20 +35,80 @@
+  try{x.send(body?JSON.stringify(body):null)}catch(e){resolve(false,{error:'network'})}
+ }
+ // HF12-RC1: only operator's plugin session may send playback commands via EXE.
+-var playbackPendingSeq=0;
++var playbackAwait=null, playbackTimer=0, playbackRequest=0, playbackPairBusy=false, playbackFeedbackUntil=0;
++function ackDelay(){clearTimeout(playbackTimer);if(playbackAwait)playbackTimer=setTimeout(playbackPoll,240)}
++var actionLabel={play:'Play',pause:'Pausar',stop:'Parar',restart:'Início',back:'Voltar 10 s',forward:'Avançar 10 s'};
++function settleCommand(message,bad){playbackAwait=null;clearTimeout(playbackTimer);playbackFeedbackUntil=Date.now()+4500;playbackFeedback(message,bad)}
+ function playbackBridge(method,path,payload,cb){var s=session();if(!s){cb(false,{error:'operator_session_not_ready'});return}
+  var x=new XMLHttpRequest();x.open(method,apiUrl(path),true);x.timeout=10000;x.setRequestHeader('X-Stage-Session',s);
+- if(payload)x.setRequestHeader('Content-Type','application/json');x.onload=function(){var j={};try{j=JSON.parse(x.responseText||'{}')}catch(e){}cb(x.status>=200&&x.status<300&&j.ok,j)};
++ if(payload)x.setRequestHeader('Content-Type','application/json');x.onload=function(){var j={};try{j=JSON.parse(x.responseText||'{}')}catch(e){}if(!j.error&&x.status>=400)j.error='HTTP '+x.status;cb(x.status>=200&&x.status<300&&j.ok,j)};
+  x.onerror=function(){cb(false,{error:'network'})};x.ontimeout=function(){cb(false,{error:'timeout'})};x.send(payload?JSON.stringify(payload):null)
+ }
+ /* HF7: estado confirmado pelo receptor; nao mudar para pause antes do ACK. */
+ var playbackState={online:false,pending:false,status:'desconectado',media:null,ack_seq:0},playbackCommandBusy=false;
+ var playbackPairUntil=0;
+-function hidePairCode(){var e=el('stagePlaybackPairCode'),b=el('stagePlaybackPair');if(e)e.hidden=true;if(b)b.setAttribute('aria-expanded','false');playbackPairUntil=0}
++function hidePairCode(){var e=el('stagePlaybackPairCode'),b=el('stagePlaybackPair');if(e){e.hidden=true;e.textContent=''}if(b)b.setAttribute('aria-expanded','false');playbackPairUntil=0}
+ function togglePlaybackExtras(){var e=el('stagePlaybackAdvanced'),b=el('stagePlaybackMore');if(!e||!b)return;e.hidden=!e.hidden;b.setAttribute('aria-expanded',e.hidden?'false':'true')}
+ 
+ function playbackKey(media){if(!media)return '';if(media.kind==='youtube')return 'youtube:'+String(videoId(media.url)||media.url||'');if(media.kind==='file')return 'file:'+String(media.sha||'');return String(media.kind||'')+':'+String(media.url||'')}
+-function playbackFeedback(t,err){var e=el('stagePlaybackStatus');if(e){e.textContent=t;e.style.color=err?'#ffb3b3':'#c5f3d4'}}
++var mirrorButton=null;
++function pickMirrorButton(b){
++ if(mirrorButton&&mirrorButton!==b){
++  mirrorButton.removeAttribute('data-mirror-tone');
++  mirrorButton.removeAttribute('data-mirror-badge');
++  mirrorButton.removeAttribute('aria-description');
++  mirrorButton.removeAttribute('title');
++ }
++ mirrorButton=b||null;
++}
++function mirrorMark(tone,label,detail){if(!mirrorButton)return;
++ mirrorButton.setAttribute('data-mirror-tone',tone);mirrorButton.setAttribute('data-mirror-badge',label);mirrorButton.title=detail;
++ mirrorButton.setAttribute('aria-description',detail)}
++function mirrorResult(j,expected){
++ if(!j||Number(j.seq)!==expected.seq||!Array.isArray(j.receivers))return false;
++ var rows=j.receivers.filter(function(r){return r.requested});if(!rows.length)return false;
++ function matches(r){var st=r.ack&&r.ack.status,c=expected.command;
++  return r.phase==='confirmado'&&((c==='stop'&&st==='pronto')||(c==='pause'&&st==='pausado')||
++   (c==='play'&&st==='reproduzindo')||(c==='restart'&&/^(reproduzindo|pausado)$/.test(st))||
++   ((c==='back'||c==='forward')&&/^(reproduzindo|pausado)$/.test(st)))}
++ var good=rows.filter(matches).length;
++ var waiting=rows.some(function(r){return r.phase==='enviado'||r.phase==='recebido'});
++ var details=rows.map(function(r){return r.name+': '+(r.ack?r.ack.status:r.phase.replace(/_/g,' '))}).join(' · ');
++ var n=good+'/'+rows.length;
++ mirrorMark(waiting?'waiting':good===rows.length?'ok':'bad',n,details);
++ if(waiting&&Date.now()<expected.deadline){playbackFeedback('Aguardando confirmação dos receptores…',false);ackDelay()}
++ else {if(waiting)mirrorMark('bad',n,details+' · Tempo esgotado');settleCommand(good===rows.length?(expected.command==='restart'?'Voltou ao início. Pronto para dar Play.':'Comando confirmado.'):'Confirmação incompleta: '+details,good!==rows.length)}
++ return true
++}
++function playbackFeedback(t,err){
++ ['stagePlaybackStatus','teamPlaybackChatStatus'].forEach(function(id){
++  var e=el(id);if(e){e.textContent=t;e.style.color=err?'#ffb3b3':'#c5f3d4';if(id==='teamPlaybackChatStatus')e.hidden=!err}
++ })
++}
++function scPlaybackRings(s,sameMedia){
++ var r={toggle:'',stop:'',detail:''};
++ if(!s||!s.online||!sameMedia)return r;
++ var c=s.command||'';
++ if(s.pending){
++  if(c==='stop')r.stop='waiting';
++  if(c==='play'||c==='pause')r.toggle='waiting';
++  r.detail='Aguardando confirmação do receptor';return r;
++ }
++ if(s.status==='reproduzindo'){r.toggle='playing';r.detail='Tocando';return r}
++ if(c==='stop'&&s.status==='pronto'&&s.ack_result&&Number(s.ack_result.seq)===Number(s.seq)&&s.ack_result.status==='pronto'){
++  r.stop='stopped';r.detail='Parado';
++ }else if(c==='restart'&&s.ack_result&&Number(s.ack_result.seq)===Number(s.seq)&&s.ack_result.status==='pausado'){
++  r.detail='No início, pronto para dar Play';
++ }else if(s.status==='pausado')r.detail='Pausado';
++ return r;
++}
++function scSetPlaybackRing(b,tone,detail){
++ if(!b)return;
++ if(tone)b.setAttribute('data-shared-playback-tone',tone);
++ else b.removeAttribute('data-shared-playback-tone');
++ if(detail)b.setAttribute('data-shared-playback-state',detail);
++ else b.removeAttribute('data-shared-playback-state');
++}
+ function paintPlaybackControls(){
+  var isPlaying=playbackState.online&&!playbackState.pending&&playbackState.status==='reproduzindo',key=playbackKey(playbackState.media);
+  document.querySelectorAll('[data-playback-url],[data-playback-key]').forEach(function(b){
+@@ -58,23 +118,42 @@
+   else if(b.classList.contains('teamPlaybackToggle')){b.textContent=playing?'⏸ Pausar':'▶ Play';b.setAttribute('aria-pressed',playing?'true':'false')}
+   b.classList.toggle('isPlaying',playing);
+  });
+- document.querySelectorAll('.teamMessageActions').forEach(function(a){var toggle=a.querySelector('.teamPlaybackToggle');if(!toggle)return;var itemKey=toggle.getAttribute('data-playback-key')||playbackKey({kind:'youtube',url:toggle.getAttribute('data-playback-url')||''});var active=playbackState.online&&!playbackState.pending&&key!==''&&itemKey===key;Array.prototype.forEach.call(a.querySelectorAll('.teamPlaybackStop,.teamPlaybackStart'),function(b){b.disabled=!active||playbackCommandBusy;b.title=active?'Comando para mídia ativa':'Disponível somente para a mídia ativa'})});
++ document.querySelectorAll('.teamMessageActions').forEach(function(a){
++  var toggle=a.querySelector('.teamPlaybackToggle');if(!toggle)return;
++  var itemKey=toggle.getAttribute('data-playback-key')||playbackKey({kind:'youtube',url:toggle.getAttribute('data-playback-url')||''});
++  var sameMedia=key!==''&&itemKey===key,active=playbackState.online&&!playbackState.pending&&sameMedia;
++  var ring=scPlaybackRings(playbackState,sameMedia);
++  var stop=a.querySelector('.teamPlaybackStop');
++  scSetPlaybackRing(toggle,ring.toggle,ring.detail);scSetPlaybackRing(stop,ring.stop,ring.detail);
++  toggle.setAttribute('aria-label',(isPlaying&&sameMedia?'Pausar playback':'Reproduzir playback')+(ring.detail?' · '+ring.detail:''));
++  if(stop)stop.setAttribute('aria-label','Parar playback'+(ring.detail?' · '+ring.detail:''));
++  Array.prototype.forEach.call(a.querySelectorAll('.teamPlaybackStop,.teamPlaybackStart'),function(b){b.disabled=!active||playbackCommandBusy;b.title=active?'Comando para mídia ativa':'Disponível somente para a mídia ativa'});
++ });
+  var resume=el('stagePlaybackResume'),pause=el('stagePlaybackPause');
+  if(resume)resume.disabled=!playbackState.online||playbackState.pending;
+- if(pause)pause.disabled=!isPlaying;
+-}
+-function sendPlaybackCommand(command,media){
++ if(pause)pause.disabled=!isPlaying||playbackCommandBusy;
++ var stop=el('stagePlaybackStop');if(stop)stop.disabled=!playbackState.online||!playbackState.media||playbackCommandBusy;
++ var ring=scPlaybackRings(playbackState,!!key);
++ scSetPlaybackRing(resume,ring.toggle,ring.detail);scSetPlaybackRing(stop,ring.stop,ring.detail);
++ if(resume&&playbackCommandBusy)resume.disabled=true;
++}
++function sendPlaybackCommand(command,media,button){
+  if(playbackCommandBusy)return;
+- if(!session()){playbackFeedback('EXE não conectado.',true);return}
+- playbackCommandBusy=true;paintPlaybackControls();playbackFeedback('Enviando '+(command==='play'?'Play':command==='pause'?'Pausar':command)+'…',false);
++ if(playbackAwait&&command!=='stop'){playbackFeedback('Aguarde a confirmação do comando anterior.',false);return}
++ if(!session()){playbackFeedback('Ponte Windows não autenticada.',true);return}
++ if(command==='stop'&&playbackAwait){playbackAwait=null;clearTimeout(playbackTimer)}
++ pickMirrorButton(button);playbackRequest++;playbackFeedbackUntil=0;
++ playbackCommandBusy=true;mirrorMark('waiting','…','Aguardando confirmação dos receptores');paintPlaybackControls();playbackFeedback('Enviando '+(actionLabel[command]||command)+'…',false);
+  playbackBridge('POST','/api/playback/control',{action:'control',command:command,media:media||null},function(ok,j){
+-  playbackCommandBusy=false;
+-  if(!ok){playbackFeedback('Falha: '+(j.error||'rede'),true);playbackPoll();return}
+-  playbackPendingSeq=Number(j.seq||0);playbackState.pending=true;paintPlaybackControls();
+-  playbackFeedback('Comando enviado · aguardando confirmação.',false);setTimeout(playbackPoll,700);
++  playbackCommandBusy=false;paintPlaybackControls();
++  if(!ok||!Number.isSafeInteger(j.seq)||j.seq<1){mirrorMark('bad','!','Comando não aceito');settleCommand('Comando não aceito: '+(j.error||'sequência inválida'),true);return}
++  playbackAwait={seq:j.seq,command:command,deadline:Date.now()+12000};
++  playbackState=Object.assign({},playbackState,{pending:true,command:command,media:media||playbackState.media});paintPlaybackControls();
++  playbackFeedback((actionLabel[command]||command)+' enviado · aguardando o receptor.',false);
++  playbackPoll();
+  });
+ }
+-function playbackToggle(media){
++function playbackToggle(media,button){
+  if(playbackCommandBusy)return;
+  if(!session()){playbackFeedback('EXE não conectado.',true);return}
+  playbackBridge('GET','/api/playback/status',null,function(ok,j){
+@@ -82,31 +161,64 @@
+   playbackState=j;paintPlaybackControls();
+   if(j.pending){playbackFeedback('Aguarde a confirmação do comando anterior.',false);return}
+   var sameMedia=playbackKey(j.media)!==''&&playbackKey(j.media)===playbackKey(media);
+-  if(sameMedia&&j.status==='reproduzindo')sendPlaybackCommand('pause',null);
+-  else if(sameMedia&&j.status==='pausado')sendPlaybackCommand('play',null);
+-  else sendPlaybackCommand('play',media);
++  if(sameMedia&&j.status==='reproduzindo')sendPlaybackCommand('pause',null,button);
++  else if(sameMedia&&j.status==='pausado')sendPlaybackCommand('play',null,button);
++  else sendPlaybackCommand('play',media,button);
+  });
+ }
+-function playbackAction(command,media){
+- if(command==='play'&&media){playbackToggle(media);return}
+- sendPlaybackCommand(command,media);
++function playbackAction(command,media,button){
++ if(command==='play'&&media){playbackToggle(media,button);return}
++ sendPlaybackCommand(command,media,button);
+ }
+ window.stagePlaybackAction=playbackAction;
+-function playbackPoll(){if(!session())return;playbackBridge('GET','/api/playback/status',null,function(ok,j){
+- if(!ok){playbackState={online:false,pending:false,status:'desconectado',media:null};paintPlaybackControls();playbackFeedback('Playback não conectado: '+(j.error||'falha'),true);return}
+- playbackState=j;paintPlaybackControls();
+- // HF14: status de um receptor existente nao invalida o codigo de outro pareamento.
+- var st=String(j.status||'');if(playbackPairUntil&&Date.now()>playbackPairUntil)hidePairCode();
++function playbackPoll(){if(!session())return;if(playbackCommandBusy){ackDelay();return}
++ var request=++playbackRequest;
++ playbackBridge('GET','/api/playback/status',null,function(ok,j){
++ if(request!==playbackRequest)return;
++ if(ok){playbackState=j;paintPlaybackControls()}
++ if(playbackPairUntil&&Date.now()>playbackPairUntil)hidePairCode();
++ if(playbackAwait){
++  var expected=playbackAwait, ack=j&&j.ack_result;
++  if(ok&&mirrorResult(j,expected))return;
++  var actual=ack&&Number(ack.seq)===expected.seq?String(ack.status||''):'';
++  if(ok&&actual){
++   var cmd=expected.command;
++   var good=(cmd==='stop'&&actual==='pronto')||(cmd==='pause'&&actual==='pausado')||
++    ((cmd==='play'||cmd==='restart')&&actual==='reproduzindo')||
++    ((cmd==='back'||cmd==='forward')&&/^(reproduzindo|pausado)$/.test(actual));
++   mirrorMark(good?'ok':'bad',good?'1/1':'!','Receptor: '+actual);
++   if(actual==='erro')settleCommand((actionLabel[expected.command]||expected.command)+' · erro confirmado pelo receptor.',true);
++   else if((expected.command==='stop'&&actual==='pronto')||(expected.command==='pause'&&actual==='pausado')||
++     ((expected.command==='play'||expected.command==='restart')&&actual==='reproduzindo')||
++     ((expected.command==='back'||expected.command==='forward')&&/^(reproduzindo|pausado)$/.test(actual))){
++     settleCommand('✓ '+(actionLabel[expected.command]||expected.command)+' · confirmado pelo receptor.',false);
++   }else settleCommand('Receptor confirmou outro estado: '+actual+'.',true);
++   return
++  }
++  if(ok&&(!j.online||Number(j.seq)!==expected.seq)){
++   mirrorMark('bad','!','Comando sem confirmação');
++   settleCommand(!j.online?'Receptor desconectado · não confirmou a execução.':'Comando substituído ou sessão reiniciada · sem confirmação.',true);return
++  }
++  if(Date.now()>=expected.deadline){mirrorMark('bad','!','Sem confirmação');settleCommand('Sem confirmação do receptor; confira o PC antes de reenviar.',true);return}
++  ackDelay();return
++ }
++ if(Date.now()<playbackFeedbackUntil)return;
++ if(!ok){playbackState={online:false,pending:false,status:'desconectado',media:null};paintPlaybackControls();playbackFeedback('Ponte Windows incompleta: '+(j.error||'falha'),true);return}
+  if(!j.online){playbackFeedback('PC Playback · desconectado',true);return}
+- if(j.pending){playbackFeedback('PC Playback · aguardando…',false);return}
+- if(st==='reproduzindo'&&Number(j.ack_seq)>=playbackPendingSeq)playbackFeedback('▶ PC Playback · tocando',false);
++ if(j.pending){playbackFeedback('PC Playback · aguardando confirmação…',false);return}
++ var st=String(j.status||'');
++ if(st==='reproduzindo')playbackFeedback('▶ PC Playback · tocando',false);
+  else if(st==='pausado')playbackFeedback('⏸ PC Playback · pausado',false);
+  else if(st==='erro')playbackFeedback('Playback · erro (detalhes no receptor)',true);
+  else playbackFeedback('PC Playback · '+(st||'pronto'),false)
+  })}
+-function playbackPair(){var e=el('stagePlaybackPairCode'),b=el('stagePlaybackPair');if(e&&!e.hidden){hidePairCode();return}
+- playbackFeedback('Gerando código…',false);playbackBridge('POST','/api/playback/control',{action:'pair'},function(ok,j){if(!ok){playbackFeedback('Falha ao vincular',true);return}
+- if(!e)return;e.hidden=false;playbackPairUntil=Date.now()+Math.max(1,Number(j.expires_seconds||600))*1000;e.textContent='Abra /playback no dispositivo receptor e informe: '+j.code+' · válido por '+Math.max(1,Math.ceil(Number(j.expires_seconds||600)/60))+' minutos. O código permanece visível mesmo com outro PC conectado.';if(b)b.setAttribute('aria-expanded','true');playbackFeedback('PC Playback · código disponível para novo vínculo',false)
++function playbackPair(){var e=el('stagePlaybackPairCode'),b=el('stagePlaybackPair');if(playbackPairBusy)return;if(e&&!e.hidden&&playbackPairUntil){hidePairCode();return}
++ if(!e||!b)return;playbackPairBusy=true;b.disabled=true;e.hidden=false;e.textContent='Solicitando código do receptor ao servidor de teste…';
++ playbackBridge('POST','/api/playback/control',{action:'pair'},function(ok,j){
++ playbackPairBusy=false;b.disabled=false;b.setAttribute('aria-expanded','true');e.hidden=false;
++ if(!ok||!/^\d{6}$/.test(String(j.code||''))){e.textContent='Código do receptor indisponível: '+(j.error||'resposta incompleta')+'. Tente de novo.';return}
++ var seconds=Math.max(1,Math.min(600,Number(j.expires_seconds)||600));playbackPairUntil=Date.now()+seconds*1000;
++ e.textContent='Código do receptor: '+j.code+' · Digite em Ativar Playback na PWA de teste, ou em /playback. Válido por até '+Math.ceil(seconds/60)+' min. Não é o código do controle remoto.';
+  })}
+ 
+ var scRemoteExpireAt=0;
+@@ -118,7 +230,7 @@
+   b.disabled=false;
+   if(!ok||!j||!/^\d{6}$/.test(String(j.code||''))){
+    display.hidden=true;scRemoteExpireAt=0;
+-   message.textContent='Falha ao gerar código. O EXE local pode ainda não encaminhar pair_remote ao Samsung HF13. Verifique a atualização da ponte do PC. '+String(j&&j.error||'');
++   message.textContent='Falha ao gerar código. Verifique a conexão com a ponte PC2 LAB, sem usar o código do receptor. '+String(j&&j.error||'');
+    return;
+   }
+   var seconds=Math.max(1,Math.min(600,Number(j.expires_seconds||600)));
+@@ -215,6 +327,17 @@
+  editId=id;editRev=Number(m.edit_rev||0);el('teamKind').value=m.kind||'text';el('teamBody').value=m.body||'';el('teamUrl').value=m.url||'';el('teamSong').value=m.target_ref||'';
+  el('teamEditOnly').hidden=false;el('teamCancelEdit').hidden=false;el('teamSend').textContent='✓';composer(true);kindChanged();el('teamBody').focus()
+ }
++function addPlaybackButtons(actions,media){
++ var toggle=button('▶ Play',function(){playbackToggle(media,toggle)});
++ toggle.className='teamPlaybackToggle';
++ if(media.kind==='youtube')toggle.setAttribute('data-playback-url',media.url);
++ else toggle.setAttribute('data-playback-key',playbackKey(media));
++ toggle.setAttribute('aria-pressed','false');actions.appendChild(toggle);
++ var stop=button('■ Parar',function(){sendPlaybackCommand('stop',null,stop)});
++ stop.className='teamPlaybackStop';actions.appendChild(stop);
++ var restart=button('↤ Início',function(){sendPlaybackCommand('restart',null,restart)});
++ restart.className='teamPlaybackStart';actions.appendChild(restart);
++}
+ function displaySender(m){return text(m.sender_name)||(m.sender==='Recepcao'?'Recepção':(m.sender||'Equipe'))}
+ function show(data){cleanupMedia();cache=data;var box=el('teamHistory');if(!box)return;
+  var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<70,previous=box.scrollTop;box.textContent='';
+@@ -225,22 +348,10 @@
+  if(m.kind==='file'&&m.file)actions.appendChild(button('Baixar arquivo',function(){download(m)}));
+  if(m.url){actions.appendChild(button('Abrir',function(){window.open(m.url,'_blank','noopener,noreferrer')}));actions.appendChild(button('Compartilhar',function(){share(m)}))}
+  if(m.kind!=='file')actions.appendChild(button('Editar',function(){beginEdit(m.id)}));
+- if(m.url&&videoId(m.url)){
+-  var pb=button('▶ Play',function(){playbackToggle({kind:'youtube',url:m.url})});
+-  pb.className='teamPlaybackToggle';pb.setAttribute('data-playback-url',m.url);pb.setAttribute('aria-pressed','false');
+-  actions.appendChild(pb);
+-  var stop=button('■ Parar',function(){sendPlaybackCommand('stop',null)});stop.className='teamPlaybackStop';actions.appendChild(stop);
+-  var restart=button('↤ Início',function(){sendPlaybackCommand('restart',null)});restart.className='teamPlaybackStart';actions.appendChild(restart);
+- }
++ if(m.url&&videoId(m.url))addPlaybackButtons(actions,{kind:'youtube',url:m.url});
+  if(m.can_delete){var singleDelete=button('×',function(){confirmDeleteSingle(m,d)});
+   singleDelete.className='teamDeleteSingle';singleDelete.title='Excluir somente esta mensagem';singleDelete.setAttribute('aria-label','Excluir somente esta mensagem');actions.appendChild(singleDelete)}
+- if(m.kind==='file'&&m.file&&/^(audio|video)\//.test(m.file.mime||'')){
+-  var pf=button('▶ Play',function(){playbackToggle({kind:'file',sha:m.file.sha256})});
+-  pf.className='teamPlaybackToggle';pf.setAttribute('data-playback-key','file:'+m.file.sha256);pf.setAttribute('aria-pressed','false');
+-  actions.appendChild(pf);
+-  var stopFile=button('■ Parar',function(){sendPlaybackCommand('stop',null)});stopFile.className='teamPlaybackStop';actions.appendChild(stopFile);
+-  var beginFile=button('↤ Início',function(){sendPlaybackCommand('restart',null)});beginFile.className='teamPlaybackStart';actions.appendChild(beginFile);
+- }
++ if(m.kind==='file'&&m.file&&/^(audio|video)\//.test(m.file.mime||''))addPlaybackButtons(actions,{kind:'file',sha:m.file.sha256});
+  d.appendChild(actions);box.appendChild(d)});paintPlaybackControls();
+  box.scrollTop=nearBottom?box.scrollHeight:previous;
+  var select=el('teamSong'),selected=select.value;select.textContent='';var empty=document.createElement('option');empty.value='';empty.textContent='Sem vínculo — apenas no chat';select.appendChild(empty);
+@@ -266,7 +377,7 @@
+  if(!ready){seen=msgs.map(function(m){return m.id}).filter(Boolean).slice(-250);ready=true;storeSet('sc_plugin_chat_seen_0430',JSON.stringify(seen));return}
+  msgs.forEach(function(m){if(!m||!m.id||seen.indexOf(m.id)>=0)return;seen.push(m.id);if(ownIds.indexOf(m.id)<0)added.push(m)});
+  if(seen.length>250)seen=seen.slice(-250);storeSet('sc_plugin_chat_seen_0430',JSON.stringify(seen));
+- if(onChatTab()){unread=0;repaintBadge();return}
++ if(onChatTab()){if(added.length)clipState('notice');unread=0;repaintBadge();return}
+  if(added.length){unread=Math.min(99,unread+added.length);repaintBadge();notice(added[added.length-1])}
+ }
+ function poll(){if(waiting)return;if(!session()){status('Aguardando sessão do EXE HF5-RC2.',true);return}waiting=true;
+@@ -281,9 +392,9 @@
+  if(kind!=='text'&&!url){status('Informe um link HTTPS.',true);return}
+  var payload={action:editId?'edit':'add',kind:kind,body:body,url:url,target_ref:ref};
+  if(editId){payload.id=editId;payload.expected_edit_rev=editRev}
+- el('teamSend').disabled=true;
+- jsonRequest('POST',payload,function(ok,j){el('teamSend').disabled=false;if(!ok){status('Falha ao salvar: '+(j.error||'sem resposta'),true);return}
+- if(j.message&&j.message.id)rememberOwn(j.message.id);reset();cache.revision=-1;poll()})
++ el('teamSend').disabled=true;clipState('sending');
++ jsonRequest('POST',payload,function(ok,j){el('teamSend').disabled=false;if(!ok){clipState('error');status('Falha ao salvar: '+(j.error||'sem resposta'),true);return}
++ clipState('success');if(j.message&&j.message.id)rememberOwn(j.message.id);reset();cache.revision=-1;poll()})
+ }
+ function confirmDeleteSingle(m,card){
+  if(!m||!m.can_delete||!session())return;
+@@ -332,16 +443,98 @@
+ function dropShared(e){e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length&&typeof DataTransfer!=='undefined'){
+  try{var dt=new DataTransfer();dt.items.add(e.dataTransfer.files[0]);el('teamFileInput').files=dt.files;chosenFile()}catch(err){status('Não foi possível anexar o arquivo arrastado.',true)}
+  }}
++var roleCardsBusy=false,roleCardsSig='',roleCardsTimer=0;
++var roleListFailed=false;
++var roleNames={pendente:'Aguardando aprovação',portaria:'Portaria',principal:'Playback Principal',reserva:'Playback Reserva',remote:'Controle Remoto',revogado:'Revogado'};
++var roleError={operator_session_required:'Conecte o plugin à ponte Windows.',
++ principal_ja_definido:'Já existe um Principal. Este aparelho pode ser Reserva.',
++ operator_roles_not_configured:'Cartões ainda não habilitados no servidor. O vínculo por código continua disponível.',
++ roles_disabled:'Cartões ainda não habilitados no servidor. O vínculo por código continua disponível.',
++ aparelho_offline:'Este aparelho está offline. Peça para abrir a PWA.',
++ cartao_desatualizado:'A lista mudou. Confira o cartão e tente de novo.',
++ limite_receptores:'O limite de receptores foi atingido.',
++ limite_controles:'O limite de controles foi atingido.'};
++function rolesNotice(t){var v=el('pc2RoleNotice');if(v)v.textContent=t}
++function roleRequest(action,extra,cb){
++ var s=session();
++ if(!s){cb(false,{error:'operator_session_required'});return}
++ jsonRequest('POST',Object.assign({action:action,operator_session:s},extra||{}),cb)
++}
++function roleChoose(row,role){
++ if(roleCardsBusy||row.role===role)return;
++ if(row.role!=='pendente'&&row.role!=='portaria'&&!window.confirm('Revogar o acesso de '+row.name+'? Para dar outra função, o aparelho precisa pedir vínculo novamente.'))return;
++ roleCardsBusy=true;rolesNotice('Salvando…');
++ roleRequest('pc2_roles_set',{id:row.id,role:role,revision:row.revision},function(ok,j){
++  roleCardsBusy=false;
++  rolesNotice(ok?'Acesso de '+row.name+': '+roleNames[role]+'.':(roleError[j.error]||'Não foi possível aplicar a função.'));
++  roleCardsPoll(true)
++ })
++}
++function roleCommandLabel(c){
++ var label=actionLabel[c.action]||'';
++ if(!label)return c.phase==='offline'?'Receptor indisponível':'';
++ var state={confirmado:'executado',recebido:'recebido, aguardando execução',enviado:'enviado, aguardando receptor',
++  offline:'não confirmado, receptor offline',sem_confirmacao:'não confirmado',erro:'não executado',
++  reconectado:'não confirmado, receptor reconectou',desvinculado:'receptor desvinculado'};
++ return label+' · '+(state[c.phase]||'sem confirmação');
++}
++function roleCardsPaint(rows){
++ var root=el('pc2RoleCards');
++ if(!root)return;
++ var signature=JSON.stringify(rows);
++ if(signature===roleCardsSig)return;
++ roleCardsSig=signature;root.textContent='';
++ if(!rows.length){var none=document.createElement('small');none.textContent='Nenhum pedido. Na PWA, abra Chat / Links → Nome e vínculo → Salvar nome.';root.appendChild(none);return}
++ rows.forEach(function(row){
++  var card=document.createElement('div');card.className='pc2RoleCard';
++  var head=document.createElement('strong');head.textContent=row.name;card.appendChild(head);
++  var info=document.createElement('div');info.textContent=(row.online?'Online':'Offline')+' · '+(roleNames[row.role]||'Sem função');card.appendChild(info);
++  if(row.command){
++   var msg=document.createElement('small');msg.className='pc2RoleCommand';
++   msg.textContent=roleCommandLabel(row.command);card.appendChild(msg);
++  }
++  var actions=document.createElement('div');actions.className='pc2RoleButtons';
++  ['portaria','principal','reserva','remote','revogado'].forEach(function(r){
++   if(row.role==='pendente' ? r==='revogado' : r!=='revogado')return;
++   var b=button(r==='revogado'?'Revogar':roleNames[r],function(){roleChoose(row,r)});
++   b.disabled=row.role===r||(!row.online&&r!=='portaria'&&r!=='revogado');
++   actions.appendChild(b)
++  });
++  card.appendChild(actions);root.appendChild(card)
++ })
++}
++function roleCardsPoll(force){
++ if(roleCardsBusy)return;
++ var pane=el('pc2RoleCards');
++ if(!pane||(!force&&pane.getClientRects().length===0))return;
++ roleCardsBusy=true;
++ roleRequest('pc2_roles_list',{},function(ok,j){
++  roleCardsBusy=false;
++  if(ok&&Array.isArray(j.devices)){
++   if(roleListFailed)rolesNotice('');
++   roleListFailed=false;el('controles').classList.add('pc2RolesReady');roleCardsPaint(j.devices);
++  }else{
++   roleListFailed=true;el('controles').classList.remove('pc2RolesReady');
++   roleCardsPaint([]);rolesNotice(roleError[j.error]||'Cartões indisponíveis. Use os controles já existentes.');
++  }
++ })
++}
++
+ function init(){if(!el('teamSend'))return;
++ if(el('pc2RoleRefresh')){
++  el('pc2RoleRefresh').onclick=function(){rolesNotice('');roleCardsPoll(true)};
++  roleCardsTimer=setInterval(roleCardsPoll,2800);setTimeout(roleCardsPoll,600);
++ }
+  el('scRemoteGenerate').onclick=scRemoteGenerate;setInterval(scRemoteClock,1000);
+  el('stagePlaybackPair').onclick=playbackPair;
+  el('stagePlaybackMore').onclick=togglePlaybackExtras;
+- el('stagePlaybackResume').onclick=function(){playbackAction('play')};
+- el('stagePlaybackPause').onclick=function(){playbackAction('pause')};
+- el('stagePlaybackBack').onclick=function(){playbackAction('back')};
+- el('stagePlaybackForward').onclick=function(){playbackAction('forward')};
+- el('stagePlaybackRestart').onclick=function(){playbackAction('restart')};
+- setTimeout(playbackPoll,1300);setInterval(playbackPoll,2500);
++ el('stagePlaybackResume').onclick=function(){playbackAction('play',null,this)};
++ el('stagePlaybackPause').onclick=function(){playbackAction('pause',null,this)};
++ el('stagePlaybackStop').onclick=function(){playbackAction('stop',null,this)};
++ el('stagePlaybackBack').onclick=function(){playbackAction('back',null,this)};
++ el('stagePlaybackForward').onclick=function(){playbackAction('forward',null,this)};
++ el('stagePlaybackRestart').onclick=function(){playbackAction('restart',null,this)};
++ setTimeout(playbackPoll,1300);setInterval(function(){if(!playbackAwait)playbackPoll()},2500);
+  el('teamSend').onclick=send;el('teamAttach').onclick=clickFile;el('teamFileInput').onchange=chosenFile;el('teamFileSend').onclick=fileUpload;
+  el('teamFileClear').onclick=function(){el('teamFileInput').value='';chosenFile()};el('teamRefresh').onclick=poll;el('teamNoticeSwitch').onclick=toggleNotice;
+  el('teamComposeToggle').onclick=function(){composer(el('teamExtraOptions').hidden)};
+--- a/manifest.json
++++ b/manifest.json
+@@ -1,8 +1,8 @@
+ {
+   "id": "com.stagecompanion.dev",
+   "name": "Stage Companion DEV",
+-  "version": "0.4.56",
+-  "description": "HF14 0.4.56: aba Controles Remotos, pareamento receptor e tentativa controlada de codigo remoto via ponte; Play/Pausar/Parar/Inicio nos cards; atualizador 0.4.55 preservado.",
++  "version": "0.4.69",
++  "description": "Candidata HF18: confirmações e cartões compatíveis com a ponte atualizada; código legado disponível na HF17.",
+   "author": "",
+   "minAppVersion": "0.3.48",
+   "sdk": "0.3.48",
