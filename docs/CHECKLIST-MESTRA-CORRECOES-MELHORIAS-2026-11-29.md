@@ -1,3 +1,12 @@
+<!-- STATUS-MESTRE-13-12-2026 -->
+# Estado atual do Stage Companion — leitura obrigatória (13/12/2026)
+
+**Este arquivo contém o histórico acumulado e pode ter declarações antigas que foram superadas.** Para distinguir o que está **em operação**, **validado**, **publicado**, **em teste** e **pendente**, consulte primeiro [STATUS-MESTRE-STAGE-COMPANION.md](STATUS-MESTRE-STAGE-COMPANION.md).
+
+**Resumo:** Samsung reportado como HF18 pela ponte, mas canal OTA GitHub aponta HF17; EXE PC de ensaio HF18-RC7 online, Playback intermitente; plugin de ensaio 0.4.72, mas canal de testes GitHub publica 0.4.53; inicialização automática configurada sem boot validado; correções de estabilidade, múltiplos receptores, vínculo sem código, vidro/clipe/neon, X individual e VISITANTES piscando **pendentes**.
+
+---
+
 ## HF17 — efeito vidro ASUS → Samsung: pronta para liberar OTA (06/12/2026)
 - [x] Recriada candidata HF17 sobre HF16 com SHA base `a8457bf251b6579c64bda898bbd3b0fff951bbfa2777904ee9f2e7df29f289d3`, usando segunda implementação ASUS aprovada documentada em `docs/PWA-CHAT-LINKS-VIDRO-2026-12-04.md`.
 - [x] HF17 build `mobile-r8-r18-6-rp1-hf17-chat-glass-asus-approved-candidate`; SHA final `e38c5a7535af617b8c70fd33d1282c6474d7a940ab2b48b6a179f841dec3eba3`. CSS de desfoque no pseudo-elemento e JavaScript com atualização ao abrir Chat e ao aplicar aparência; sem imagem de demonstração, preservando os controles/mídias HF16.
