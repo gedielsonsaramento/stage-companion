@@ -36,6 +36,14 @@
 
 **Próxima validação HF18:** correlacionar falhas reais entre plugin 0.4.73, ponte local HF18-RC7, domínio público e ACK de Playback durante uma execução no PC de ensaio remoto. Documentar estado do receptor, resposta e tempos; não declarar estabilidade total apenas pelo HTTP 200 da ponte.
 
+### Validação de domínio público — 13/12/2026
+
+**[CONFIRMADO PELO OPERADOR]** No PowerShell Windows 5.1, `Test-NetConnection adm.polegarmidiaserver.com.br -Port 443` retornou `TcpTestSucceeded: True`, DNS `186.225.250.5`, interface `Wi-Fi` e origem `192.168.2.52`. `Invoke-WebRequest https://adm.polegarmidiaserver.com.br/` retornou **HTTP 200**, com timeout de 15 s.
+
+**Interpretação:** DNS, TCP 443, TLS e resposta básica da página pública estão operacionais a partir desta rede. O IP de origem privado `192.168.2.52` não comprova estar na LAN do Samsung: podem existir duas redes distintas usando a mesma faixa `192.168.2.0/24`. **Não comprova** rotas autenticadas de Playback, ACK, sessão, receptor conectado ou estabilidade de comandos. Persistem como pendências as falhas intermitentes observadas no plugin e no Playback.
+
+**Próximo diagnóstico:** com plugin **0.4.73 HF18-RC7-HF1** somente no PC de teste, observar `Atualizar cartões`, executar Play/Pausar/Parar/Início apenas com receptor autorizado online e exportar logs novos `PLAYBACK_COMMAND_*`, `PLAYBACK_STATUS_*`, `ROLE_SYNC_*`; correlacionar com estado/latência da ponte. Evitar imprimir dados sensíveis de `/api/meta` e links com tokens.
+
 ## 1. Legenda e critérios
 
 - **[OBSERVADO]** versão ou componente visto em captura, log ou consulta do usuário; não significa teste completo.
