@@ -44,6 +44,26 @@
 
 **Próximo diagnóstico:** com plugin **0.4.73 HF18-RC7-HF1** somente no PC de teste, observar `Atualizar cartões`, executar Play/Pausar/Parar/Início apenas com receptor autorizado online e exportar logs novos `PLAYBACK_COMMAND_*`, `PLAYBACK_STATUS_*`, `ROLE_SYNC_*`; correlacionar com estado/latência da ponte. Evitar imprimir dados sensíveis de `/api/meta` e links com tokens.
 
+## 13/12/2026 — HF18-RC7-HF2 — correções em código, ainda não instaladas
+
+**[CANDIDATA, NÃO EM PRODUÇÃO]** A partir dos fontes exatos de `StageCompanion-HF18-RC7-Instalador-e-Plugin.zip`, com base no plugin 0.4.73 HF1, foi preparado:
+- `StageCompanion-Plugin-0.4.74-HF18-RC7-HF2-TESTE.zip`, SHA256 `e278aab88e9b5d42052fd6f7b60d5d7ec94d31e7f27324ce9437ecaccdf8d50b`.
+- `StageCompanion-Samsung-HF18-RC7-HF2-CANDIDATA.py`, SHA256 `0b60073e5560a06b199e5cbdd402a791d1e4ae8fc327ab79887de94220c81274`; fonte base RC7 SHA256 `45e665f967e041a60b210d4ed3b2ca91cbab25c5dda55320433556f71fa53449`.
+- Pacote conjunto `StageCompanion-HF18-HF2-TESTE.zip`, SHA256 `705d87b75fa579e7f04d0466e26a2f02aa6da02a2b5e2d87b8c5322b59700572`.
+
+**Bugs trabalhados no código:**
+1. Vínculo da PWA gerenciada pelo plugin (principal/auxiliar/controle) persistente na reabertura; token revogado não deve ser usado, nova credencial aprovada recuperada após perda.
+2. O receptor gerenciado não deve voltar a pedir código de seis dígitos; modo legado de código continua como fallback quando a gestão por papel não estiver ativa.
+3. Áudio/inatividade sem caixa flutuante no Chat; iframe permanece ativo fora da tela para MP3/M4A; YouTube e autorização exigida pelo navegador continuam visíveis conforme regras e restrições do browser.
+4. Consultas de status com falha não apagam o último estado; comandos Play/Pause ficam bloqueados até nova confirmação.
+5. Plugin 0.4.74: **um botão Play/Pause global**, verificando estado autenticado em cada clique; sem envio se receptor offline, mídia ausente, comando pendente ou status não confirmado. Neon verde/âmbar/vermelho depende do estado/ACK. Geradores de código antigos ficam ocultos quando o painel de vínculos gerenciados estiver funcionando.
+
+**Qualidade:** Python `py_compile` OK; 3 scripts JavaScript extraídos do HTML Samsung passaram `node --check`; JS de plugin passou `node --check`; ZIP CRC OK; 5 cenários de permissões/revogação/reinicialização/ACK com estado simulado e 7 cenários do botão Play/Pause OK. **Não são testes no Spresenter ou no Samsung real.**
+
+**Pendências críticas NÃO RESOLVIDAS pela candidata:** fonte da ponte Windows **HF18-RC7** não foi fornecida no instalador (apenas o EXE binário); não foi possível recompilar EXE nem sua PWA local. O servidor Samsung não foi atualizado. Estado da rede/ACK real do Playback ainda precisa de homologação e telemetria. **Não publicar OTA nem substituir fonte em produção sem backup e checagem de hash/compatibilidade.**
+
+**Próximo gate:** importar plugin 0.4.74 apenas no PC de ensaio; comparar o controle Play/Pause, erros HTTP e cartões; validar a candidata Samsung em ambiente isolado antes da instalação remota. Priorizar recuperação/compilação dos fontes Windows RC7 para corrigir a PWA local e áudio nativo em segundo plano.
+
 ## 1. Legenda e critérios
 
 - **[OBSERVADO]** versão ou componente visto em captura, log ou consulta do usuário; não significa teste completo.
