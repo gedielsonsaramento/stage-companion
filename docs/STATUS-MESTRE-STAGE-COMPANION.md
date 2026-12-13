@@ -26,6 +26,16 @@
 - **Interpretação correta:** comunicação local/ponte estável na janela observada; **caminho TCP direto ao Samsung falhou ou o monitor expirou após 1.100 ms**, apesar de a ponte informar remoto conectado. O monitor antigo conta qualquer teste TCP negativo como “falha”, sem diferenciar falha do EXE de inacessibilidade do destino. Não concluir que o EXE caiu 11 vezes.
 - **Próximo passo:** `Test-NetConnection 192.168.2.5 -Port 8080 -InformationLevel Detailed` e GET `/health` com timeout maior, sem expor tokens. Checar se o IP Samsung ainda é esse e se o PC está na mesma LAN. Se LAN passar, correlacionar logs do plugin **0.4.73** para isolar erros de Playback/ACK. Não abrir portas nem alterar o Samsung apenas com este CSV.
 
+### Correção de contexto — localização remota do PC de teste (13/12/2026)
+
+**[CONFIRMADO PELO OPERADOR]** Na sessão do monitor de 15:26–15:28, o PC de ensaio estava **fora da rede LAN da igreja**. O IP privado Samsung `192.168.2.5:8080` não era alcançável a partir dessa localização; o acesso remoto deve utilizar `https://adm.polegarmidiaserver.com.br/`.
+
+**Retificação:** as 11 ocorrências de `SamsungTCP=False` são **falsos positivos de diagnóstico de conectividade LAN fora da LAN**; **não são evidência de queda ou instabilidade do EXE**. Em 11/11 amostras o EXE `/api/meta` respondeu e informou `RemoteConnected=True`, `ReplicaStatus=SINCRONIZADO`, `SpresenterConnected=True`; processo local 8090 com PID estável. A conexão WAN informada pela ponte ainda deve ser comprovada por comandos autenticados e ACK do receptor, não apenas pelo status agregado.
+
+**Revisão obrigatória do monitor:** identificar o cenário LAN/WAN. Quando LAN não disponível, classificar o teste ao IP privado como `NÃO APLICÁVEL`, não `FALHA`. Monitorar acesso público por HTTPS/443 e HTTP GET básico à origem, sem assumir que `/health` ou `/api/playback/status` públicos estejam expostos; distinguir erros 401/403 de conexão e de rota; não enviar token ou URL com parâmetros sensíveis nos relatórios. Não abrir portas por causa do falso positivo.
+
+**Próxima validação HF18:** correlacionar falhas reais entre plugin 0.4.73, ponte local HF18-RC7, domínio público e ACK de Playback durante uma execução no PC de ensaio remoto. Documentar estado do receptor, resposta e tempos; não declarar estabilidade total apenas pelo HTTP 200 da ponte.
+
 ## 1. Legenda e critérios
 
 - **[OBSERVADO]** versão ou componente visto em captura, log ou consulta do usuário; não significa teste completo.
