@@ -4,6 +4,18 @@
 
 > **Fonte da verdade operacional:** separar **observado em execução**, **homologado funcionalmente**, **publicado no GitHub** e **planejado**. Um build publicado não significa instalado; o texto "SINCRONIZADO" não significa que Playback e comandos remotos estejam homologados. Este documento prevalece sobre status históricos desatualizados da checklist de 29/11; os registros antigos permanecem para rastreabilidade.
 
+## Atualização de 13/12/2026 — HF18-RC7-HF1 (candidata de estabilidade do plugin)
+
+**[CANDIDATA / NÃO INSTALADA]** Após o operador fornecer `StageCompanion-HF18-RC7-Instalador-e-Plugin.zip` e a RC4 anterior, foi extraído o plugin real **0.4.72** e gerada a candidata **0.4.73 HF18-RC7-HF1** sobre esses arquivos. **Não houve alteração do EXE, Samsung, PWA ou PCs em produção.**
+
+- **Falhas demonstradas no código 0.4.72:** um erro de GET de status mudava o receptor para `offline` imediatamente; a rotina de polling não bloqueava consultas de status sobrepostas; falha de `pc2_roles_list` apagava cartões e removia o modo de vínculo por papéis, mesmo quando já existia uma leitura válida.
+- **Correção candidata:** estado anterior preservado como **não confirmado**, bloqueio de consultas de status sobrepostas, cartões preservados em falhas transitórias com ações desabilitadas, atualização manual sempre disponível, retry progressivo até 20 s, nova renderização ao recuperar, confirmação de Início quando retorno é `pausado` e diagnóstico somente com evento/HTTP/latência sem credenciais.
+- **Diagnósticos adicionados à exportação:** `PLAYBACK_COMMAND_TX`, `PLAYBACK_COMMAND_ACCEPTED`, `PLAYBACK_COMMAND_ACK`, `PLAYBACK_COMMAND_FAIL`, `PLAYBACK_STATUS_FAIL`, `PLAYBACK_STATUS_RECOVERED`, `ROLE_SYNC_FAIL`, `ROLE_SYNC_RECOVERED`.
+- **Verificações locais:** `node --check` no JS principal e no Chat/Links, ZIP CRC, manifesto e **6 cenários simulados Node OK**. **Não equivale a homologação no Spresenter real.**
+- **Artefato de teste:** `StageCompanion-HF18-RC7-HF1-ESTABILIDADE-PLUGIN-DIAGNOSTICO.zip` com plugin importável, backup 0.4.72, alterações e monitor somente leitura. SHA256 do plugin: `1e6f0e42bf249d05958bdf8cfe5732ea2906b47f05d95b3294127e17da841dd6`.
+- **Limite explícito:** o pacote RC7 traz o **instalador Windows compilado** e `Fonte-online/somente-revisao-HF18-RC7.py`, que é fonte do servidor Samsung, **não fonte da ponte Windows**. Sem Go/Windows HF18-RC7 não há correção interna de timeout/reconexão do EXE. Não renomear este trabalho como “EXE estável”.
+- **Próximo gate:** instalar apenas no PC de teste, reproduzir intermitência com o monitor, exportar novo diagnóstico e validar os eventos de falha/recuperação e os ACKs. Preservar canal GitHub plugin 0.4.53 até release e autorização.
+
 ## 1. Legenda e critérios
 
 - **[OBSERVADO]** versão ou componente visto em captura, log ou consulta do usuário; não significa teste completo.
