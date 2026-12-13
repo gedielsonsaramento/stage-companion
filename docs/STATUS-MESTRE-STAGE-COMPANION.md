@@ -16,6 +16,16 @@
 - **Limite explícito:** o pacote RC7 traz o **instalador Windows compilado** e `Fonte-online/somente-revisao-HF18-RC7.py`, que é fonte do servidor Samsung, **não fonte da ponte Windows**. Sem Go/Windows HF18-RC7 não há correção interna de timeout/reconexão do EXE. Não renomear este trabalho como “EXE estável”.
 - **Próximo gate:** instalar apenas no PC de teste, reproduzir intermitência com o monitor, exportar novo diagnóstico e validar os eventos de falha/recuperação e os ACKs. Preservar canal GitHub plugin 0.4.53 até release e autorização.
 
+## Novo teste 13/12/2026 15:26–15:28 BRT — monitor EXE HF18-RC7
+
+**[EVIDÊNCIA / SEM ALTERAÇÃO]** Foram recebidos `amostras.csv` e `resumo.txt` do monitor de 90 s no PC de ensaio (11 amostras, 15:26:44–15:28:09).
+
+- Em **11/11 amostras**, `/api/meta` respondeu com sucesso, `RemoteConnected=True`, `ReplicaStatus=SINCRONIZADO`, `SpresenterConnected=True` e `PublicConnected=True`.
+- A porta local **8090 manteve o mesmo PID 8832**; a auxiliar **18092 estava ouvindo** em 11/11.
+- O monitor indicou **11 falhas de 11** exclusivamente porque `SamsungTCP=False` no teste direto `192.168.2.5:8080`. Não ocorreram falhas de `MetaOK` nem sinal de reinício.
+- **Interpretação correta:** comunicação local/ponte estável na janela observada; **caminho TCP direto ao Samsung falhou ou o monitor expirou após 1.100 ms**, apesar de a ponte informar remoto conectado. O monitor antigo conta qualquer teste TCP negativo como “falha”, sem diferenciar falha do EXE de inacessibilidade do destino. Não concluir que o EXE caiu 11 vezes.
+- **Próximo passo:** `Test-NetConnection 192.168.2.5 -Port 8080 -InformationLevel Detailed` e GET `/health` com timeout maior, sem expor tokens. Checar se o IP Samsung ainda é esse e se o PC está na mesma LAN. Se LAN passar, correlacionar logs do plugin **0.4.73** para isolar erros de Playback/ACK. Não abrir portas nem alterar o Samsung apenas com este CSV.
+
 ## 1. Legenda e critérios
 
 - **[OBSERVADO]** versão ou componente visto em captura, log ou consulta do usuário; não significa teste completo.
