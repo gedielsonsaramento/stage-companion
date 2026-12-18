@@ -1,0 +1,130 @@
+--- a/main.go
++++ b/main.go
+@@ -29,7 +29,7 @@
+ 
+ const (
+ 	appName        = "Stage Companion Servidor"
+-	version        = "0.8G-R18.6-RP1-HF5-RC2-PLAYBACK-BRIDGE-RC1"
++	version        = "0.8G-R18.6-RP1-HF18-RC1-IGREJA"
+ 	pluginID       = "com.stagecompanion.dev"
+ 	defaultAPIPort = 5050
+ 	minPort        = 8090
+@@ -2899,12 +2899,21 @@
+ 			switch action {
+ 			case "pair", "pair_remote":
+ 				body = map[string]any{"action": action}
++			case "pair_receiver":
++				body = map[string]any{"action": "pair"}
+ 			case "control":
+ 				cmd, _ := payload["command"].(string)
+ 				// O servidor Samsung HF16 reconhece apenas estes comandos.
+ 				switch cmd {
+ 				case "play", "pause", "forward", "back", "restart":
+ 					body = map[string]any{"action": "control", "command": cmd, "media": payload["media"]}
++				case "stop":
++					if os.Getenv("STAGE_WINDOWS_PLAYBACK_PILOT") != "1" {
++						writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "playback_stop_pilot_disabled"})
++						return
++					}
++					body = map[string]any{"action": "control", "command": cmd}
++
+ 				default:
+ 					writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "unsupported_command"})
+ 					return
+@@ -2960,6 +2969,18 @@
+ 		if server == "" || token == "" {
+ 			writeJSON(w, 503, map[string]any{"ok": false, "error": "samsung_not_configured"})
+ 			return
++		}
++		if r.Method == http.MethodPost {
++			a, _ := payload["action"].(string)
++			if a == "pc2_roles_list" || a == "pc2_roles_set" {
++				safe, status, why := stageRoleUpstreamPayload(payload, r.Header.Get("X-Stage-Session"), s.sessionID,
++					os.Getenv("STAGE_PLAYBACK_OPERATOR_SESSION"), server, token)
++				if status != http.StatusOK {
++					writeJSON(w, status, map[string]any{"ok": false, "error": why})
++					return
++				}
++				payload = safe
++			}
+ 		}
+ 		cl := &http.Client{Timeout: 7 * time.Second}
+ 		var result map[string]any
+--- /dev/null
++++ b/hf18_roles_guard.go
+@@ -0,0 +1,45 @@
++package main
++
++import (
++	"crypto/hmac"
++	"net"
++	"net/http"
++	"net/url"
++	"strings"
++)
++
++// The public PWA can request a role but must never be allowed to approve it.
++// Only an authenticated local S-Present operator can call the upstream guard.
++func stageRoleUpstreamPayload(p map[string]any, incoming, session, proof, server, pcToken string) (map[string]any, int, string) {
++	if session == "" || !hmac.Equal([]byte(incoming), []byte(session)) {
++		return nil, http.StatusForbidden, "operator_session_required"
++	}
++	proof = strings.TrimSpace(proof)
++	if len(proof) < 32 || hmac.Equal([]byte(proof), []byte(pcToken)) {
++		return nil, http.StatusServiceUnavailable, "operator_roles_not_configured"
++	}
++	u, err := url.Parse(server)
++	if err != nil || u.Host == "" || u.User != nil {
++		return nil, http.StatusServiceUnavailable, "invalid_role_server"
++	}
++	ip := net.ParseIP(u.Hostname())
++	local := strings.EqualFold(u.Hostname(), "localhost") || (ip != nil && ip.IsLoopback())
++	if u.Scheme != "https" && !(u.Scheme == "http" && local) {
++		return nil, http.StatusServiceUnavailable, "role_server_requires_https"
++	}
++	action, _ := p["action"].(string)
++	if action != "pc2_roles_list" && action != "pc2_roles_set" {
++		return nil, http.StatusBadRequest, "invalid_role_action"
++	}
++	out := map[string]any{"action": action, "operator_session": proof}
++	if action == "pc2_roles_set" {
++		for _, k := range []string{"id", "revision", "role"} {
++			v, ok := p[k].(string)
++			if !ok || v == "" || len(v) > 96 {
++				return nil, http.StatusBadRequest, "invalid_role_request"
++			}
++			out[k] = v
++		}
++	}
++	return out, http.StatusOK, ""
++}
+--- /dev/null
++++ b/hf18_roles_guard_test.go
+@@ -0,0 +1,27 @@
++package main
++
++import (
++	"strings"
++	"testing"
++)
++
++func TestChurchRoleSessionGate(t *testing.T) {
++	p := map[string]any{"action": "pc2_roles_set", "role": "portaria", "id": "a", "revision": "b", "operator_session": "client-claims-admin", "extra": "ignored"}
++	proof := strings.Repeat("q", 48)
++	for _, c := range []struct {
++		incoming, server, key string
++		want                  int
++	}{
++		{"", "https://example.com", proof, 403}, {"wrong", "https://example.com", proof, 403},
++		{"operator-local", "https://example.com", "", 503}, {"operator-local", "http://192.168.1.2", proof, 503},
++		{"operator-local", "http://127.0.0.1:8080", proof, 200}, {"operator-local", "https://example.com", proof, 200},
++	} {
++		b, got, _ := stageRoleUpstreamPayload(p, c.incoming, "operator-local", c.key, c.server, "pc-key")
++		if got != c.want {
++			t.Fatalf("got %d; wanted %d", got, c.want)
++		}
++		if got == 200 && (b["operator_session"] != proof || b["extra"] != nil) {
++			t.Fatal("operator proof must be injected and extra fields dropped")
++		}
++	}
++}
